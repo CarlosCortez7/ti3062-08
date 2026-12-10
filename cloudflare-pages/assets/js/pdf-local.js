@@ -261,12 +261,15 @@ window.SGLocalPDF = (() => {
       `${date(x.quoteDate)} · ${x.sourceUrl||'Pendiente de fuente'}`,x.benefits||'Pendiente de registro',x.limitations||'Pendiente de registro',x.risks||'Pendiente de registro'
     ]),[45,75,68,61,54,75,49,42,42],{font:5.55,alt:true});
     subheading('Costos mensuales consolidados');
+    const costProviders=new Map((state.cloud?.alternatives||[]).map(x=>[x.id,x]));
+    const awsCost=costProviders.get('CLOUD-AWS')||{},azureCost=costProviders.get('CLOUD-AZURE')||{},gcpCost=costProviders.get('CLOUD-GCP')||{};
+    const usd=x=>`${Number(x||0).toFixed(2).replace('.',',')} USD`;
     table(['Concepto','AWS','Microsoft Azure','Google Cloud'],[
-      ['Cotización base','19,18 USD','41,62 USD','23,12 USD'],
-      ['IPv4 pública adicional','3,65 USD','3,65 USD provisional','3,65 USD estimado'],
-      ['Snapshots adicionales','2,50 USD','Incluidos en cotización base','2,50 USD estimado'],
-      ['Total mensual','25,33 USD','45,27 USD provisional','29,27 USD estimado'],
-      ['Total anual','303,96 USD','543,24 USD provisional','351,24 USD estimado']
+      ['Cotización base',usd(awsCost.baseCost),usd(azureCost.baseCost),usd(gcpCost.baseCost)],
+      ['IPv4 pública adicional',usd(awsCost.publicIpv4Cost),`${usd(azureCost.publicIpv4Cost)} provisional`,`${usd(gcpCost.publicIpv4Cost)} estimado`],
+      ['Snapshots adicionales',usd(awsCost.snapshotCost),'Incluidos en cotización base',`${usd(gcpCost.snapshotCost)} estimado`],
+      ['Total mensual',`${usd(awsCost.monthlyCost||awsCost.cost)}`,`${usd(azureCost.monthlyCost||azureCost.cost)} provisional`,`${usd(gcpCost.monthlyCost||gcpCost.cost)} estimado`],
+      ['Total anual',usd(awsCost.annualCost||(Number(awsCost.monthlyCost||awsCost.cost||0)*12)),usd(azureCost.annualCost||(Number(azureCost.monthlyCost||azureCost.cost||0)*12)),usd(gcpCost.annualCost||(Number(gcpCost.monthlyCost||gcpCost.cost||0)*12))]
     ],[105,137,137,137],{font:6.5,alt:true});
     subheading('Configuración de infraestructura');
     table(['Característica','AWS','Microsoft Azure','Google Cloud'],[

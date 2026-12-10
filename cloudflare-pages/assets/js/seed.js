@@ -1686,11 +1686,11 @@ window.SGSeed =
             ],
             [
                 "Respaldo MariaDB",
-                "Backup diario con cron todavía no configurado."
+                "Backup diario con cron configurado y comprobado."
             ],
             [
                 "Restauración",
-                "Prueba de restauración pendiente."
+                "Restauración SQL comprobada mediante CHECKSUM TABLE."
             ],
             [
                 "Salida a Internet",
@@ -1814,9 +1814,9 @@ window.SGSeed =
     },
     "evaluation": {
         "cia": {
-            "confidentiality": "SC-7, AC-6, IA-2(1), SC-28: segmentación, mínimo privilegio, MFA y LUKS protegen datos. Requiere evidencia definitiva final.",
-            "integrity": "AC-6, SI-10, AU-12: permisos mínimos, validación PHP y registros auditables protegen integridad; el despliegue AWS definitivo requiere prueba P1.",
-            "availability": "CP-9 y CP-10 permanecen pendientes: no hay backup diario ni restauración probada. La única AZ introduce riesgo ante una falla zonal."
+            "confidentiality": "La segmentación de red, los Security Groups, UFW, mínimo privilegio, MFA administrativo y cifrado LUKS2 de los volúmenes adicionales protegen la confidencialidad. Los controles asociados son SC-7, AC-6, IA-2(1) y SC-28. Persisten riesgos por HTTPS, TLS MariaDB y cifrado de discos raíz.",
+            "integrity": "La validación de entradas, consultas preparadas PDO, privilegios limitados de MariaDB, auditd y CHECKSUM TABLE contribuyen a proteger la integridad. Los controles asociados son AC-6, SI-10, SI-7 y AU-12.",
+            "availability": "El respaldo diario mediante cron a las 03:00 UTC, el volumen LUKS2, la restauración comprobada mediante CHECKSUM TABLE y los cuatro snapshots EBS reducen el riesgo de pérdida de datos. Persisten riesgos por una sola zona, apertura manual de LUKS y AWS Academy."
         },
         "risks": [
             {

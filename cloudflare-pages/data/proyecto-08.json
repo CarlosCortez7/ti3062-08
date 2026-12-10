@@ -20,7 +20,7 @@
                 "id": "M-01",
                 "title": "Levantamiento y diseño",
                 "deliverable": "Contexto, actores, características, RF/RNF y arquitectura",
-                "dueDate": "2026-12-09",
+                "dueDate": "2026-12-10",
                 "status": "Completada"
             },
             {
@@ -97,7 +97,7 @@
                 "owner": "Carlos Cortez",
                 "startDate": "2026-12-09",
                 "endDate": "2026-12-09",
-                "dependency": "T-03",
+                "dependency": "T-02",
                 "status": "Completada",
                 "milestone": "M-02"
             },
@@ -728,7 +728,7 @@
             "layer": "Aplicación",
             "requirement": "RNF-01",
             "status": "Parcial",
-            "justification": "Existen auditd y registros de sudo que permiten revisión puntual. Falta formalizar una revisión periódica integral y alertamiento.",
+            "justification": "Se dispone de auditd y registros de denegaciones sudo en E08, E12, E21 y E22. Falta formalizar una revisión periódica integral y un proceso de alertamiento.",
             "evidence": "E08 / E12 / E21 / E22"
         },
         {
@@ -1666,6 +1666,11 @@
                 "title": "AllowGroups",
                 "detail": "AllowGroups configurado",
                 "done": true
+            },
+            {
+                "title": "MFA administrativo ED25519 y TOTP",
+                "detail": "Llave ED25519 y TOTP requeridos para administración.",
+                "done": true
             }
         ],
         "db": [
@@ -1783,6 +1788,11 @@
                 "title": "ClientAliveCountMax 2",
                 "detail": "ClientAliveCountMax 2",
                 "done": true
+            },
+            {
+                "title": "MFA administrativo ED25519 y TOTP",
+                "detail": "Llave ED25519 y TOTP requeridos para administración.",
+                "done": true
             }
         ]
     },
@@ -1798,7 +1808,7 @@
             "mime": "image/png",
             "size": 106658,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E02",
@@ -1811,7 +1821,7 @@
             "mime": "image/png",
             "size": 169566,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E03",
@@ -1824,7 +1834,7 @@
             "mime": "image/png",
             "size": 210544,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E04",
@@ -1837,7 +1847,7 @@
             "mime": "image/png",
             "size": 207221,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E05",
@@ -1850,7 +1860,7 @@
             "mime": "image/png",
             "size": 148650,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E06",
@@ -1863,7 +1873,7 @@
             "mime": "image/png",
             "size": 137964,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E07",
@@ -1876,7 +1886,7 @@
             "mime": "image/png",
             "size": 100899,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E08",
@@ -1889,7 +1899,7 @@
             "mime": "image/png",
             "size": 82243,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E09",
@@ -1902,7 +1912,7 @@
             "mime": "image/png",
             "size": 114284,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E10",
@@ -1915,7 +1925,7 @@
             "mime": "image/png",
             "size": 137766,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E11",
@@ -1928,7 +1938,7 @@
             "mime": "image/png",
             "size": 97968,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E12",
@@ -1941,7 +1951,7 @@
             "mime": "image/png",
             "size": 68268,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E13",
@@ -1954,7 +1964,7 @@
             "mime": "image/png",
             "size": 101654,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-09"
         },
         {
             "id": "E14",
@@ -1967,7 +1977,7 @@
             "mime": "image/png",
             "size": 90130,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E15",
@@ -2032,7 +2042,7 @@
             "mime": "image/png",
             "size": 20368,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E20",
@@ -2045,7 +2055,7 @@
             "mime": "image/png",
             "size": 28473,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E21",
@@ -2058,7 +2068,7 @@
             "mime": "image/png",
             "size": 47568,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E22",
@@ -2071,7 +2081,7 @@
             "mime": "image/png",
             "size": 69392,
             "type": "Captura",
-            "date": ""
+            "date": "2026-12-10"
         },
         {
             "id": "E23",
@@ -2186,7 +2196,7 @@
                 "objective": "Comprobar acceso público, formulario, inserción y listado del incidente de demostración.",
                 "command": "Navegador: http://34.196.144.214/; SELECT y INNER JOIN en MariaDB.",
                 "expected": "HTTP 200, formulario funcional, registro persistido y listado dinámico.",
-                "observed": "Aprobada: aplicación operativa por HTTP; incidente ID 2 Intento de acceso no autorizado, categoría Acceso no autorizado, Alta, Registrado, fecha 2026-12-10 07:40:06 UTC. HTTPS no operativo.",
+                "observed": "Aprobada funcionalmente mediante HTTP: aplicación operativa, registro e listado comprobados. HTTPS efectivo permanece pendiente.",
                 "status": "Aprobada",
                 "control": "AC-3 / SI-10 / SC-7",
                 "evidence": "E15",
@@ -2232,7 +2242,7 @@
                 "id": "P5",
                 "name": "SSH con contraseña o root",
                 "objective": "Comprobar que root y autenticación por contraseña están deshabilitados.",
-                "command": "Configuración efectiva sshd en ambos servidores y intentos anteriores.",
+                "command": "sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication|allowgroups|maxauthtries|maxsessions|clientaliveinterval|clientalivecountmax'; ssh -o PubkeyAuthentication=no -o KbdInteractiveAuthentication=no -o PreferredAuthentications=password web-admin08",
                 "expected": "Accesos rechazados por contraseña/root.",
                 "observed": "Aprobada según pruebas anteriores: PermitRootLogin no, PasswordAuthentication no.",
                 "status": "Aprobada",
@@ -2244,7 +2254,7 @@
                 "id": "P6",
                 "name": "SSH administrativo sin TOTP",
                 "objective": "Exigir llave ED25519 y segundo factor TOTP para administradores.",
-                "command": "Intento con llave pública únicamente y acceso administrativo completo.",
+                "command": "ssh -o PreferredAuthentications=publickey -o KbdInteractiveAuthentication=no -o PasswordAuthentication=no web-admin08; acceso completo con llave ED25519 y TOTP",
                 "expected": "Llave sola rechazada; llave ED25519 + TOTP aceptada.",
                 "observed": "Aprobada según pruebas anteriores: rechazo sin TOTP y acceso con llave ED25519 y TOTP.",
                 "status": "Aprobada",
@@ -2256,7 +2266,7 @@
                 "id": "P7",
                 "name": "Sudo no autorizado",
                 "objective": "Verificar restricciones de sudo y registro de denegaciones.",
-                "command": "dev08 ejecuta sudo /usr/bin/whoami en ambos servidores; revisar auditd.",
+                "command": "dev08 ejecuta sudo /usr/bin/whoami en WEB-08 y BD-08; sudo ausearch -m USER_CMD -i | grep -i res=failed",
                 "expected": "Ejecución denegada y evento USER_CMD res=failed registrado.",
                 "observed": "Aprobada: denegación en ambos servidores y registro USER_CMD res=failed.",
                 "status": "Aprobada",
@@ -2268,7 +2278,7 @@
                 "id": "P8",
                 "name": "Volumen LUKS cerrado",
                 "objective": "Comprobar cifrado, inaccesibilidad y recuperación manual.",
-                "command": "Crear archivo; desmontar/cerrar; verificar acceso; abrir/montar y recuperar.",
+                "command": "sudo cryptsetup status luks-bd-08; cat /respaldos/prueba-cifrado.txt; sudo cryptsetup luksOpen /dev/nvme1n1 luks-bd-08; sudo mount /dev/mapper/luks-bd-08 /respaldos; cat /respaldos/prueba-cifrado.txt",
                 "expected": "Archivo inaccesible cerrado y recuperado al abrir nuevamente.",
                 "observed": "Aprobada el 10-12-2026 en ambos servidores: volumen cerrado inaccesible y archivo recuperado al montar.",
                 "status": "Aprobada",
@@ -2362,9 +2372,9 @@
     },
     "evaluation": {
         "cia": {
-            "confidentiality": "Confidencialidad reforzada por SG privados, UFW, usuarios/grupos, MFA, llaves ED25519, mínimo privilegio y LUKS en discos adicionales. HTTPS efectivo, TLS MariaDB y cifrado nativo de discos raíz permanecen pendientes.",
-            "integrity": "Integridad respaldada por consultas preparadas, escape HTML, CSRF, app08 limitado y auditoría. Se verificaron denegaciones de UPDATE/DELETE y cambios administrativos mediante las evidencias E14, E17, E21 y E22.",
-            "availability": "Disponibilidad apoyada en respaldo diario, restauración SQL, snapshots y recuperación LUKS. Depende de una sola AZ y de apertura manual de volúmenes, sin HA multizona."
+            "confidentiality": "La segmentación de red, los Security Groups, UFW, mínimo privilegio, MFA administrativo y cifrado LUKS2 de los volúmenes adicionales protegen la confidencialidad. Los controles asociados son SC-7, AC-6, IA-2(1) y SC-28. Las evidencias E03, E04, E07, E09, E11, E13, E14, E16, E20, E23 y E24 acreditan los mecanismos implementados. Persisten riesgos por la ausencia de HTTPS, TLS MariaDB y cifrado de los discos raíz.",
+            "integrity": "La validación de entradas, consultas preparadas PDO, privilegios limitados de MariaDB, auditoría mediante auditd y comprobaciones de integridad de la restauración contribuyen a proteger los datos. Los controles asociados son AC-6, SI-10, SI-7 y AU-12. Las pruebas P1, P3 y P7, junto con E14, E15, E17, E21, E22 y E27, respaldan los resultados obtenidos. Persisten limitaciones de protección de registros y monitoreo continuo.",
+            "availability": "Se implementó respaldo diario automatizado de MariaDB mediante cron a las 03:00 UTC, almacenamiento de respaldos en el volumen cifrado LUKS2, restauración SQL comprobada mediante CHECKSUM TABLE y cuatro snapshots EBS completados. Los controles asociados son CP-9, CP-10 y CP-2, con evidencias E05, E25, E26 y E27. Estas medidas reducen el riesgo de pérdida de datos y permiten recuperar la base de datos. Permanecen riesgos por una sola zona de disponibilidad, apertura manual de LUKS y dependencia de AWS Academy."
         },
         "risks": [
             {

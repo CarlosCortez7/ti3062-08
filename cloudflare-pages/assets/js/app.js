@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const KEY = 'sgisi08_eva4_preciso_v1';
-  const DATA_REVISION = '2026-12-10-entrega-v1';
+  const DATA_REVISION = '2026-12-10-cierre-final-v2';
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const today = () => new Date().toISOString().slice(0,10);
@@ -26,7 +26,7 @@
       {id:'T-06',title:'Desplegar aplicación PHP y MariaDB',description:'Servicios instalados y MariaDB probado; PHP pendiente de despliegue definitivo en AWS.',role:'Desarrollo',owner:'',startDate:'',endDate:'',dependency:'T-05',status:'Completada',milestone:'M-03'},
       {id:'T-07',title:'Aplicar hardening en WEB-08 y BD-08',description:'Usuarios, grupos, sudoers, SSH, MFA, UFW, auditd y LUKS configurados y comprobados.',role:'Desarrollo',owner:'',startDate:'',endDate:'',dependency:'T-06',status:'Completada',milestone:'M-04'},
       {id:'T-08',title:'Configurar respaldo diario y probar restauración',description:'Backup de MariaDB sobre volumen cifrado y evidencia de restore.',role:'Desarrollo',owner:'',startDate:'',endDate:'',dependency:'T-07',status:'Pendiente',milestone:'M-04'},
-      {id:'T-09',title:'Ejecutar P1–P8 y pruebas adicionales',description:'P3-P8 ejecutadas; P1-P2 y evidencias finales pendientes.',role:'Auditoría',owner:'',startDate:'',endDate:'',dependency:'T-08',status:'En progreso',milestone:'M-05'},
+      {id:'T-09',title:'Ejecutar P1–P8 y pruebas adicionales',description:'P1-P8 ejecutadas y registradas, con evidencias reales vinculadas a las pruebas.',role:'Auditoría',owner:'',startDate:'',endDate:'',dependency:'T-08',status:'Completada',milestone:'M-05'},
       {id:'T-10',title:'Evaluar riesgos, CIA y Gobierno TI',description:'Vincular hallazgos con requerimientos, controles y mejoras.',role:'Auditoría',owner:'',startDate:'',endDate:'',dependency:'T-09',status:'En progreso',milestone:'M-05'},
       {id:'T-11',title:'Generar informe y verificar exportación JSON',description:'Validar las ocho secciones y la regeneración dinámica del informe.',role:'Administración',owner:'',startDate:'',endDate:'',dependency:'T-10',status:'Pendiente',milestone:'M-05'},
       {id:'T-12',title:'Publicar GitHub y Cloudflare Pages',description:'Repositorio ti3062-08 y publicación ti3062-08.pages.dev.',role:'Desarrollo',owner:'',startDate:'',endDate:'',dependency:'T-11',status:'Pendiente',milestone:'M-05'}
@@ -107,7 +107,7 @@
       {id:'P7',name:'Comando no autorizado en sudoers',objective:'Validar privilegio mínimo y auditoría.',command:'Ejecutar un comando fuera de la lista autorizada como usuario no administrador y revisar auditctl/ausearch.',expected:'Comando denegado y USER_CMD registrado.',observed:'dev08 fue denegado con sudo /usr/bin/whoami; USER_CMD res=failed en ambas instancias.',status:'Pendiente de evidencia',control:'AC-6 / AU-12',evidence:'',requirement:'RNF-01'},
       {id:'P8',name:'Lectura del volumen LUKS cerrado',objective:'Verificar cifrado en reposo y recuperación.',command:'Comando o archivo registrado por verificar; comprobar contenedor cerrado y archivo inaccesible.',expected:'Archivo inaccesible cerrado y recuperado tras reapertura.',observed:'Archivo recuperado tras desmontaje, cierre, reapertura y montaje.',status:'Pendiente de evidencia',control:'SC-28',evidence:'',requirement:'RNF-10'}
     ],findings:[]},
-    evaluation:{cia:{confidentiality:'SC-7, AC-6, IA-2(1), SC-28: segmentación, mínimo privilegio, MFA y LUKS protegen datos; requieren evidencia definitiva.',integrity:'AC-6, SI-10, AU-12: restricciones SQL, validación PHP y registros auditables protegen integridad; P1 requiere despliegue.',availability:'CP-9 y CP-10 están pendientes. No hay backup diario ni restauración probada; us-east-1a introduce riesgo zonal.'},risks:[],governance:[
+    evaluation:{cia:{confidentiality:'La segmentación de red, los Security Groups, UFW, mínimo privilegio, MFA administrativo y cifrado LUKS2 protegen la confidencialidad. Controles asociados: SC-7, AC-6, IA-2(1) y SC-28. Persisten HTTPS, TLS MariaDB y cifrado raíz.',integrity:'La validación de entradas, consultas preparadas, mínimo privilegio, auditd y CHECKSUM TABLE protegen la integridad. Controles asociados: AC-6, SI-10, SI-7 y AU-12.',availability:'Se implementaron cron diario a las 03:00 UTC, respaldo en LUKS2, restauración comprobada con CHECKSUM TABLE y cuatro snapshots EBS. Controles asociados: CP-9, CP-10 y CP-2. Persisten una sola AZ, apertura manual de LUKS y AWS Academy.'},risks:[],governance:[
       {id:'GOV-01',domain:'Identidad',control:'Cuentas individuales, grupos funcionales, MFA y revisión de privilegios.',owner:'Administración',frequency:'Mensual',evidence:'',status:'Pendiente'},
       {id:'GOV-02',domain:'Acceso',control:'Revisión de Security Groups, firewall de host y privilegios de app08.',owner:'Administración',frequency:'Mensual',evidence:'',status:'Pendiente'},
       {id:'GOV-03',domain:'Monitoreo',control:'Revisión de auditd, logs SSH, eventos MariaDB y eventos de aplicación.',owner:'Auditoría',frequency:'Semanal',evidence:'',status:'Pendiente'},
@@ -259,10 +259,6 @@
   }
   function sanitizeLegacyState(){
     const seed=window.SGSeed||{};
-    if(seed.implementation?.architecture){
-      state.implementation.architecture={...(state.implementation.architecture||{}),...seed.implementation.architecture};
-    }
-    if(seed.evaluation?.cia) state.evaluation.cia={...(state.evaluation.cia||{}),...seed.evaluation.cia};
     if(seed.implementation?.securityGroups){
       seed.implementation.securityGroups.forEach(seedSg=>{
         const i=(state.implementation.securityGroups||[]).findIndex(x=>x.id===seedSg.id);
@@ -304,7 +300,7 @@
       });
     }
   }
-  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}const previousRevision=localStorage.getItem('sgisi08_data_revision');if(saved&&previousRevision===DATA_REVISION){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json?v=2026-12-10-entrega-v1');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
+  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}const previousRevision=localStorage.getItem('sgisi08_data_revision');if(saved&&previousRevision===DATA_REVISION){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json?v=2026-12-10-cierre-final-v2');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
     state.planning ||= {tasks:[],milestones:[]}; state.problem ||= {actors:[],characteristics:[],requirements:[],dependencies:[],limitations:[]};state.cloud ||= {alternatives:[]};state.implementation ||= {configurations:[],securityGroups:[],availability:[],components:[],architecture:{}};state.implementation.components ||= [];state.validation ||= {tests:[],findings:[]};state.evaluation ||= {cia:{},risks:[],governance:[],improvements:[]};state.evidence ||= [];state.activity ||= [];state.hardening ||= {web:[],db:[]};
     sanitizeLegacyState();
     ['web','db'].forEach(k=>{state.hardening[k]=(state.hardening[k]||[]).map(x=>typeof x==='string'?{title:x,detail:'Pendiente de evidencia.',done:false}:Array.isArray(x)?{title:x[0],detail:x[1],done:false}:x);});
