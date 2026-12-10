@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const KEY = 'sgisi08_eva4_preciso_v1';
-  const DATA_REVISION = '2026-12-09-real-v1';
+  const DATA_REVISION = '2026-12-10-definitivo-v1';
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const today = () => new Date().toISOString().slice(0,10);
@@ -303,35 +303,8 @@
         }
       });
     }
-    if(seed.planning?.tasks){
-      seed.planning.tasks.forEach(seedTask=>{
-        const i=(state.planning.tasks||[]).findIndex(x=>x.id===seedTask.id);
-        if(i>=0){
-          state.planning.tasks[i]={...state.planning.tasks[i],status:seedTask.status,description:seedTask.description};
-        }
-      });
-    }
-    if(seed.planning?.milestones){
-      seed.planning.milestones.forEach(seedMilestone=>{
-        const i=(state.planning.milestones||[]).findIndex(x=>x.id===seedMilestone.id);
-        if(i>=0) state.planning.milestones[i]={...state.planning.milestones[i],status:seedMilestone.status};
-      });
-    }
-    if(seed.hardening){
-      ['web','db'].forEach(host=>{
-        const doneByTitle=new Map((state.hardening[host]||[]).map(x=>{
-          const title=Array.isArray(x)?x[0]:x.title;
-          return [title,Array.isArray(x)?false:!!x.done];
-        }));
-        state.hardening[host]=(seed.hardening[host]||[]).map((item,i)=>{
-          const title=Array.isArray(item)?item[0]:item.title||item;
-          const detail=Array.isArray(item)?item[1]:item.detail||'Pendiente de evidencia.';
-          return {title,detail,done:doneByTitle.get(title)||false};
-        });
-      });
-    }
   }
-  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}if(saved){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
+  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}if(saved){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json?v=2026-12-10-definitivo-v1');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
     state.planning ||= {tasks:[],milestones:[]}; state.problem ||= {actors:[],characteristics:[],requirements:[],dependencies:[],limitations:[]};state.cloud ||= {alternatives:[]};state.implementation ||= {configurations:[],securityGroups:[],availability:[],components:[],architecture:{}};state.implementation.components ||= [];state.validation ||= {tests:[],findings:[]};state.evaluation ||= {cia:{},risks:[],governance:[],improvements:[]};state.evidence ||= [];state.activity ||= [];state.hardening ||= {web:[],db:[]};
     const previousRevision=localStorage.getItem('sgisi08_data_revision');
     sanitizeLegacyState();
