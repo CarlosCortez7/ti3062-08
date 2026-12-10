@@ -202,7 +202,7 @@
     "problem": {
         "context": "El proyecto aborda el registro y consulta de incidentes de seguridad en una aplicación independiente desplegada sobre AWS. Se implementaron dos instancias EC2 en una VPC propia: WEB-08 expone la aplicación por HTTP y BD-08 mantiene MariaDB en una subred privada. La solución contempla endurecimiento de sistemas, auditoría, cifrado de volúmenes adicionales con LUKS2 y restauración probada.",
         "processes": "Recepción y registro de incidentes; clasificación por categoría y criticidad; consulta y seguimiento de registros; administración de identidades y permisos; revisión de eventos de seguridad; respaldo y recuperación de la base de datos; validación y documentación de controles.",
-        "criticalNeeds": "Confidencialidad: restringir SSH, administración, credenciales y acceso a MariaDB. Integridad: consultas preparadas, validación, mínimo privilegio y auditoría. Disponibilidad: respaldo diario, snapshots y restauración SQL comprobada. Trazabilidad: registros de pruebas y bitácora técnica vinculados a 27 evidencias reales.",
+        "criticalNeeds": "Confidencialidad: restringir SSH, administración, credenciales y acceso a MariaDB. Integridad: consultas preparadas, validación, mínimo privilegio y auditoría. Disponibilidad: respaldo diario, snapshots y restauración SQL comprobada. Trazabilidad: registros de pruebas y bitácora técnica vinculados a 30 evidencias reales.",
         "actors": [
             {
                 "id": "ACT-01",
@@ -494,7 +494,30 @@
                 "benefits": "Menor costo estimado y coherencia con AWS Academy y el laboratorio.",
                 "limitations": "IPv4 pública 3,65 USD y snapshots 2,50 USD incluidos en la estimación.",
                 "risks": "Dependencia de AWS Academy y una zona.",
-                "status": "Cotizado"
+                "status": "Cotizado",
+                "providerName": "Amazon Web Services",
+                "displayName": "AWS",
+                "monthlyCost": 25.33,
+                "annualCost": 303.96,
+                "baseCost": 19.18,
+                "publicIpv4Cost": 3.65,
+                "snapshotCost": 2.5,
+                "components": {
+                    "instances": 15.18,
+                    "ebs": 4.0,
+                    "publicIpv4": 3.65,
+                    "snapshots": 2.5
+                },
+                "estimateStatus": "Cotizado",
+                "region": "us-east-1",
+                "instanceType": "t3.micro",
+                "memoryGiB": 1,
+                "diskGiBPerInstance": 25,
+                "diskTotalGiB": 50,
+                "hoursPerMonth": 730,
+                "os": "Ubuntu/Linux",
+                "diskType": "EBS gp3",
+                "selected": true
             },
             {
                 "id": "CLOUD-AZURE",
@@ -509,7 +532,30 @@
                 "benefits": "Máquinas con más memoria y almacenamiento administrable.",
                 "limitations": "Tarifa IPv4 y alcance exacto de snapshots requieren confirmación.",
                 "risks": "Costo más alto y diferencias operativas.",
-                "status": "Cotizado provisionalmente"
+                "status": "Cotizado provisionalmente",
+                "providerName": "Microsoft Azure",
+                "displayName": "Microsoft Azure",
+                "monthlyCost": 45.27,
+                "annualCost": 543.24,
+                "baseCost": 41.62,
+                "publicIpv4Cost": 3.65,
+                "snapshotCost": 6.6,
+                "components": {
+                    "virtualMachines": 30.22,
+                    "disks": 4.8,
+                    "snapshots": 6.6,
+                    "publicIpv4": 3.65
+                },
+                "estimateStatus": "Cotizado provisionalmente",
+                "region": "East US",
+                "instanceType": "B1ms",
+                "memoryGiB": 2,
+                "diskGiBPerInstance": 32,
+                "diskTotalGiB": 64,
+                "hoursPerMonth": 730,
+                "os": "Ubuntu/Linux",
+                "diskType": "SSD estándar E4 LRS",
+                "selected": false
             },
             {
                 "id": "CLOUD-GCP",
@@ -524,9 +570,45 @@
                 "benefits": "Alternativa funcional comparable para carga pequeña.",
                 "limitations": "CPU compartida, memoria y almacenamiento no idénticos a AWS.",
                 "risks": "Migración y configuración equivalentes por validar.",
-                "status": "Cotizado estimado"
+                "status": "Cotizado estimado",
+                "providerName": "Google Cloud Platform",
+                "displayName": "Google Cloud",
+                "monthlyCost": 29.27,
+                "annualCost": 351.24,
+                "baseCost": 23.12,
+                "publicIpv4Cost": 3.65,
+                "snapshotCost": 2.5,
+                "components": {
+                    "infrastructure": 23.12,
+                    "publicIpv4": 3.65,
+                    "snapshots": 2.5
+                },
+                "estimateStatus": "Cotizado",
+                "region": "us-east4",
+                "instanceType": "e2-micro",
+                "memoryGiB": 1,
+                "diskGiBPerInstance": 25,
+                "diskTotalGiB": 50,
+                "hoursPerMonth": 730,
+                "os": "Ubuntu/Linux",
+                "diskType": "SSD Persistent Disk",
+                "selected": false
             }
-        ]
+        ],
+        "costReference": {
+            "date": "2026-12-10",
+            "currency": "USD",
+            "billingMode": "Pago por uso",
+            "referenceHoursPerInstance": 730,
+            "note": "Estimaciones académicas. No son facturas reales ni precios consultados automáticamente.",
+            "exclude": [
+                "impuestos",
+                "tráfico adicional",
+                "descuentos futuros",
+                "créditos educativos",
+                "promociones"
+            ]
+        }
     },
     "controls": [
         {
@@ -647,7 +729,7 @@
             "requirement": "RNF-01",
             "status": "Parcial",
             "justification": "Existen auditd y registros de sudo que permiten revisión puntual. Falta formalizar una revisión periódica integral y alertamiento.",
-            "evidence": "E25 / E26 / E27"
+            "evidence": "E08 / E12 / E21 / E22"
         },
         {
             "id": "NIST-11",
@@ -834,11 +916,11 @@
             "code": "AC-7",
             "title": "Control de intentos",
             "risk": "Fuerza bruta",
-            "application": "sshsshd_config.d/00-ti3062-hardening.conf",
+            "application": "/etc/ssh/sshd_config.d/00-ti3062-hardening.conf",
             "layer": "Identidad",
             "requirement": "RNF-04",
             "status": "Implementado",
-            "justification": "sshsshd_config.d/00-ti3062-hardening.conf. La implementación acreditada se sustenta en configuraciones técnicas y las evidencias reales E07 / E11; el alcance se mantiene limitado a lo demostrado.",
+            "justification": "/etc/ssh/sshd_config.d/00-ti3062-hardening.conf limita MaxAuthTries a 3 y LoginGraceTime a 60 segundos. La evidencia real corresponde a E07 y E11.",
             "evidence": "E07 / E11"
         },
         {
@@ -1206,7 +1288,7 @@
             "dnsVpcEnabled": true,
             "publicAutoAssignIp": false,
             "elasticIpKnown": "34.196.144.214",
-            "elasticIpStatus": "Confirmada"
+            "elasticIpStatus": "Confirmada durante las pruebas del 10-12-2026"
         },
         "securityGroups": [
             {
@@ -1559,6 +1641,31 @@
                 "title": "TLS efectivo",
                 "detail": "",
                 "done": false
+            },
+            {
+                "title": "MaxAuthTries 3",
+                "detail": "MaxAuthTries 3",
+                "done": true
+            },
+            {
+                "title": "ClientAliveInterval 300",
+                "detail": "ClientAliveInterval 300",
+                "done": true
+            },
+            {
+                "title": "ClientAliveCountMax 2",
+                "detail": "ClientAliveCountMax 2",
+                "done": true
+            },
+            {
+                "title": "MaxSessions 2",
+                "detail": "MaxSessions 2",
+                "done": true
+            },
+            {
+                "title": "AllowGroups",
+                "detail": "AllowGroups configurado",
+                "done": true
             }
         ],
         "db": [
@@ -1665,6 +1772,16 @@
             {
                 "title": "MFA TOTP administrativo",
                 "detail": "Llave ED25519 y TOTP requeridos para administración.",
+                "done": true
+            },
+            {
+                "title": "ClientAliveInterval 300",
+                "detail": "ClientAliveInterval 300",
+                "done": true
+            },
+            {
+                "title": "ClientAliveCountMax 2",
+                "detail": "ClientAliveCountMax 2",
                 "done": true
             }
         ]

@@ -829,7 +829,7 @@ window.SGSeed =
             "code": "AC-7",
             "title": "Control de intentos",
             "risk": "Fuerza bruta",
-            "application": "sshsshd_config.d/00-ti3062-hardening.conf",
+            "application": "/etc/ssh/sshd_config.d/00-ti3062-hardening.conf",
             "layer": "Identidad",
             "requirement": "RNF-04",
             "status": "Parcial",
@@ -1207,7 +1207,7 @@ window.SGSeed =
             "dnsVpcEnabled": true,
             "publicAutoAssignIp": false,
             "elasticIpKnown": "34.196.144.214",
-            "elasticIpStatus": "Pendiente de confirmar"
+            "elasticIpStatus": "Confirmada durante las pruebas del 10-12-2026"
         },
         "securityGroups": [
             {

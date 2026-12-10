@@ -28,6 +28,7 @@
       <a class="nav-link" href="#planning" data-nav="planning"><i>☷</i> Hitos y tareas</a>
       <a class="nav-link" href="#problem" data-nav="problem"><i>⌕</i> Problema y requisitos</a>
       <a class="nav-link" href="#cloud" data-nav="cloud"><i>☁</i> Análisis cloud</a>
+      <a class="nav-link" href="#costs" data-nav="costs"><i>▤</i> Costos cloud</a>
       <div class="nav-caption">SEGURIDAD E IMPLEMENTACIÓN</div>
       <a class="nav-link" href="#nist" data-nav="nist"><i>⬡</i> Controles NIST</a>
       <a class="nav-link" href="#implementation" data-nav="implementation"><i>⌘</i> Infraestructura</a>
@@ -58,13 +59,24 @@
     <section class="view active" id="dashboard">
       <div class="hero hero-dashboard">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY PROJECT CONTROL CENTER</div>
-          <h1>Diseña seguro.<br><em>Demuestra todo.</em></h1>
-          <p>Planifica, registra evidencias, valida controles y genera el informe técnico integral.</p>
+          <div class="eyebrow"><span class="eyebrow-line"></span> TI3062 · PROYECTO INTEGRADOR</div>
+          <h1>Gestión de Seguridad<br><em>de la Información</em></h1>
+          <p>Planificación, infraestructura cloud, controles de seguridad y validación técnica del proyecto SGISI-08.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#report">Preparar informe <span>↗</span></a><a class="btn btn-outline" href="#planning">Continuar planificación</a></div>
         </div>
         <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core">08</div><span class="orbit-node node-a">NIST</span><span class="orbit-node node-b">AWS</span><span class="orbit-node node-c">CIA</span></div>
         <div class="hero-foot"><span>TI3062 · EVALUACIÓN 4</span><span>UNIDADES 1 + 2 + 3</span><span>IDENTIFICADOR NN = 08</span></div>
+      </div>
+      <div class="section-heading project-links-heading"><div><div class="eyebrow">PROJECT LINKS</div><h2>Enlaces del proyecto</h2></div></div>
+      <div class="project-links-grid">
+        <article class="surface-card project-link-card">
+          <div class="project-link-icon">⌘</div><div><h3>Repositorio GitHub</h3><p>Código fuente y documentación del proyecto.</p></div>
+          <a class="btn btn-outline btn-sm" data-project-link="repositoryUrl" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+        </article>
+        <article class="surface-card project-link-card">
+          <div class="project-link-icon green">▣</div><div><h3>Aplicación de incidentes</h3><p>Aplicación PHP y MariaDB desplegada en AWS.</p><small>Su disponibilidad depende de la sesión activa de AWS Academy. Utilizar únicamente datos de prueba, ya que la conexión actualmente funciona mediante HTTP.</small></div>
+          <a class="btn btn-outline btn-sm" data-project-link="applicationUrl" target="_blank" rel="noopener noreferrer">Abrir aplicación ↗</a>
+        </article>
       </div>
       <div class="section-heading"><div><div class="eyebrow">PROJECT PULSE</div><h2>Estado del proyecto</h2><p>Indicadores calculados desde los registros registrados.</p></div><button class="btn btn-outline btn-sm" data-action="refresh">↻ Actualizar indicadores</button></div>
       <div class="metric-grid">
@@ -108,6 +120,38 @@
       <article class="surface-card"><div class="card-heading"><div><h3>Comparación multicloud</h3><p>Servicios equivalentes, seguridad, disponibilidad y costos registrados.</p></div><span class="tag">AWS · Azure · GCP</span></div><div id="alternatives-table" class="table-wrap"></div></article>
       <article class="surface-card"><form id="cloud-form" class="form-grid"><label>Proveedor seleccionado<select name="selectedProvider"><option>AWS</option><option>Microsoft Azure</option><option>Google Cloud Platform</option><option>Otro</option></select></label><label class="span-2">Justificación de selección<textarea name="justification" rows="4" placeholder="Relaciona la decisión con RF/RNF, seguridad, disponibilidad, costos, riesgos y Gobierno TI"></textarea></label><div class="form-actions span-2"><button class="btn btn-primary" type="submit">Guardar selección cloud</button></div></form></article>
       <div class="calculator-links"><a href="https://calculator.aws/" target="_blank" rel="noopener">Calculadora AWS ↗</a><a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener">Calculadora Azure ↗</a><a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Calculadora Google Cloud ↗</a></div>
+    </section>
+
+    <section class="view" id="costs">
+      <div class="section-heading"><div><div class="eyebrow">03 · ECONOMIC COMPARISON</div><h2>Comparación de costos cloud</h2><p>Estimaciones de infraestructura realizadas mediante las calculadoras oficiales de AWS, Microsoft Azure y Google Cloud.</p></div></div>
+      <div class="notice notice-info"><b>Referencia económica:</b> 10-12-2026 · USD · Pago por uso · 730 horas mensuales por instancia. Son estimaciones académicas, no facturas reales ni precios consultados automáticamente.</div>
+      <div id="cost-provider-cards" class="cost-provider-grid"></div>
+      <article class="surface-card">
+        <div class="card-heading"><div><h3>Comparación mensual</h3><p>USD/mes · escala proporcional al costo consolidado.</p></div></div>
+        <div id="cost-chart" class="cost-chart"></div>
+      </article>
+      <article class="surface-card">
+        <div class="card-heading"><div><h3>Costos mensuales y anuales</h3><p>Los totales anuales se calculan multiplicando el costo mensual por 12.</p></div></div>
+        <div id="cost-summary-table" class="table-wrap"></div>
+      </article>
+      <article class="surface-card">
+        <div class="card-heading"><div><h3>Desglose económico</h3><p>Componentes registrados para cada configuración cotizada.</p></div></div>
+        <div id="cost-breakdown" class="cost-breakdown-grid"></div>
+      </article>
+      <article class="surface-card">
+        <div class="card-heading"><div><h3>Infraestructura cotizada</h3><p>Configuraciones de referencia; no son completamente equivalentes.</p></div></div>
+        <div id="cost-infrastructure-table" class="table-wrap"></div>
+      </article>
+      <article class="surface-card">
+        <div class="card-heading"><div><h3>Calculadoras oficiales y fuentes</h3><p>Enlaces oficiales utilizados como referencia.</p></div></div>
+        <div id="cost-calculator-links" class="calculator-card-grid"></div>
+      </article>
+      <article class="surface-card provider-selected-card">
+        <div class="card-heading"><div><div class="eyebrow">AWS</div><h3>Proveedor seleccionado</h3></div><span class="tag tag-blue">Proveedor seleccionado</span></div>
+        <p id="cost-selection-text"></p>
+        <div id="cost-difference" class="subtle-note"></div>
+      </article>
+      <div class="notice notice-warning">Las cifras corresponden a estimaciones realizadas el 10-12-2026. No incluyen impuestos, tráfico adicional, descuentos, créditos educativos ni promociones. Las tarifas provisionales deben verificarse antes de una contratación real.</div>
     </section>
 
     <section class="view" id="nist">

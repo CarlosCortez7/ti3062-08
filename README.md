@@ -1,62 +1,77 @@
-# SGISI-08 · Evaluación 4 TI3062
+# SGISI-08
 
-## Identificación
+Proyecto Integrador de Gestión de Seguridad de la Información.
 
-- Proyecto: SGISI-08
-- Estudiante: Carlos Cortez
-- Número de lista: 08
-- Asignatura: Gestión de Seguridad de la Información
-- Código: TI3062
-- Evaluación: 4
-- Modalidad: Proyecto individual
-- Fecha de entrega: 10-12-2026
-
-## Enlaces públicos
-
-- Sistema SGISI-08: https://ti3062-08.pages.dev
-- Repositorio GitHub: https://github.com/CarlosCortez7/ti3062-08
-- Aplicación PHP del caso en AWS: http://34.196.144.214/
+**Estudiante:** Carlos Cortez  
+**Asignatura:** TI3062 — Gestión de Seguridad de la Información  
+**Evaluación:** 4  
+**Número de lista:** 08
 
 ## Descripción
 
-SGISI-08 es el sistema de gestión del proyecto. Permite planificar tareas e hitos, registrar requerimientos, controles NIST SP 800-53 Rev. 5, evidencias, pruebas P1-P8, hallazgos, riesgos residuales, Gobierno TI y acciones de mejora. También genera dinámicamente el informe técnico.
+SGISI-08 integra una infraestructura cloud en AWS con la gestión de controles de seguridad, documentación técnica y validación de configuraciones.
 
-La aplicación PHP independiente registra y consulta incidentes en MariaDB. Se ejecuta en WEB-08 y mantiene la base de datos en BD-08. La arquitectura separa una subred pública y una subred privada.
+El proyecto incluye:
 
-El endurecimiento incluye usuarios y grupos por roles, sudoers, llaves ED25519, autenticación administrativa por TOTP, SSH restringido, UFW, auditd y cifrado LUKS2 en los volúmenes adicionales. Los respaldos diarios se ejecutan mediante cron y la restauración de MariaDB fue comprobada.
+- Un sistema de gestión publicado en Cloudflare Pages.
+- Una aplicación de registro y consulta de incidentes desarrollada en PHP y MariaDB en AWS.
 
-## Arquitectura confirmada
+## Enlaces del proyecto
 
-- VPC-08: 10.8.0.0/16
-- Subred pública: 10.8.1.0/24
-- WEB-08: 10.8.1.10
-- Subred privada: 10.8.2.0/24
-- BD-08: 10.8.2.10
-- Elastic IP: 34.196.144.214
-- Región: us-east-1
-- Zona: us-east-1a
-- Security Group WEB: sg-0ae51f049d6c680fd
-- Security Group BD: sg-00920eecde47e1ff5
-- Cuatro snapshots EBS completados
+- [Sistema de gestión SGISI-08](https://ti3062-08.pages.dev)
+- [Aplicación de incidentes en AWS](http://34.196.144.214/)
+- [Repositorio GitHub](https://github.com/CarlosCortez7/ti3062-08)
 
-HTTPS efectivo no está instalado en la aplicación PHP de AWS. El puerto 443 permitido por el Security Group no acredita un servicio HTTPS operativo. Tampoco está implementado TLS en MariaDB.
+## Tecnologías utilizadas
+
+- HTML, CSS y JavaScript.
+- PHP y PDO MySQL.
+- MariaDB.
+- Apache y Ubuntu Server.
+- AWS EC2, VPC, Security Groups y EBS.
+- Git y GitHub.
+- Cloudflare Pages.
+- IndexedDB y almacenamiento local.
+
+## Arquitectura
+
+- WEB-08: servidor Apache/PHP en la subred pública.
+- BD-08: servidor MariaDB en la subred privada.
+- Comunicación entre WEB-08 y BD-08 restringida por reglas de red.
+- Administración mediante SSH, llaves ED25519 y MFA.
+- UFW, auditd, sudoers mínimos y cifrado LUKS en volúmenes adicionales.
+
+## Funcionalidades
+
+- Gestión y planificación del proyecto.
+- Requerimientos funcionales y no funcionales.
+- Comparación de proveedores y costos cloud.
+- Controles NIST SP 800-53 Rev. 5.
+- Registro de evidencias.
+- Validación mediante pruebas P1-P8.
+- Riesgos residuales y acciones de mejora.
+- Importación y exportación JSON.
+- Generación dinámica del informe técnico PDF.
+- Registro y consulta de incidentes en la aplicación AWS.
 
 ## Estructura del repositorio
 
-- `cloudflare-pages/`: sistema SGISI-08 publicado en Cloudflare Pages.
-- `data/`: archivo obligatorio `data/proyecto-08.json`.
-- `deploy/`: documentación de despliegue.
-- `ec2-case-app/`: aplicación PHP del caso y scripts de la infraestructura.
-- `README.md`: documentación general.
-- `.gitignore`: exclusiones de archivos privados y temporales.
-
-El archivo definitivo principal es `data/proyecto-08.json`. Debe mantenerse idéntico a `cloudflare-pages/data/proyecto-08.json`.
+```text
+SGISI-08/
+├── cloudflare-pages/
+├── data/
+│   └── proyecto-08.json
+├── deploy/
+├── ec2-case-app/
+├── .gitignore
+└── README.md
+```
 
 ## Ejecución local
 
-Desde la raíz del proyecto:
+Desde el directorio principal:
 
-```powershell
+```text
 php -S 127.0.0.1:8000 -t cloudflare-pages
 ```
 
@@ -66,44 +81,25 @@ Acceso local:
 http://127.0.0.1:8000
 ```
 
-El sistema publicado se puede consultar directamente desde https://ti3062-08.pages.dev.
+## Datos e informe técnico
 
-Desde la interfaz SGISI-08:
-
-1. Usa **Importar JSON** para cargar un respaldo completo.
-2. Usa **Exportar JSON** para descargar el proyecto y sus archivos adjuntos.
-3. Consulta la sección **Evidencias** para visualizar las imágenes.
-4. Usa **Informe técnico PDF** para generar el informe dinámico desde los datos actuales.
+- Los datos principales se encuentran en `data/proyecto-08.json`.
+- El sistema permite importar y exportar los datos junto con sus evidencias.
+- El informe PDF se genera dinámicamente desde la información registrada.
 
 ## Despliegue
 
-- Servicio: Cloudflare Pages
-- Repositorio: CarlosCortez7/ti3062-08
-- Rama de producción: main
-- Framework preset: None
-- Build command: vacío
-- Build output directory: `cloudflare-pages`
-- Despliegue automático desde GitHub: habilitado
-- Proyecto Pages: ti3062-08
+El sistema se publica mediante Cloudflare Pages desde la rama `main` del repositorio GitHub.
 
-El despliegue real se acredita por E32 y el funcionamiento público por E33.
+- Framework: None.
+- Build command: vacío.
+- Build output directory: `cloudflare-pages`.
 
-## Limitaciones conocidas
+## Consideraciones
 
-- HTTPS de la aplicación PHP en AWS permanece pendiente.
-- TLS de MariaDB permanece pendiente.
-- Las cookies Secure dependen de HTTPS efectivo y permanecen pendientes.
-- P1 acredita HTTP, no HTTPS.
-- Los discos raíz no tienen cifrado EBS nativo.
-- LUKS2 protege los volúmenes adicionales.
-- La infraestructura está ubicada en una sola zona de disponibilidad.
-- AWS Academy impone restricciones operativas.
-- Algunos volúmenes LUKS requieren apertura y montaje manual después de reinicios.
-- No existe una política automática de retención de respaldos.
-- Algunas tarifas adicionales de Azure son provisionales.
-- E28, E29 y E30 no se incorporan porque no existen archivos reales verificables en el directorio de evidencias.
-- El historial Git mostrado corresponde a la fase de publicación final y no representa todas las etapas originales.
+Este proyecto fue desarrollado con fines académicos utilizando AWS Academy. La disponibilidad de la aplicación de incidentes depende de la sesión activa del laboratorio. Actualmente utiliza HTTP y debe emplearse únicamente con datos de prueba. Los resultados técnicos, riesgos y aspectos pendientes se detallan en el informe generado por SGISI-08.
 
-## Seguridad
+## Autor
 
-No publicar contraseñas, credenciales de MariaDB, archivos `app.ini`, tokens de GitHub, credenciales AWS, secretos TOTP, códigos QR MFA, llaves privadas SSH, códigos de recuperación, cookies ni información administrativa personal.
+Carlos Cortez  
+Ingeniería en Informática

@@ -260,6 +260,25 @@ window.SGLocalPDF = (() => {
       x.provider,x.services,x.security,x.availability,x.cost?`${x.cost} ${x.currency||''}`:'Pendiente de cotización',
       `${date(x.quoteDate)} · ${x.sourceUrl||'Pendiente de fuente'}`,x.benefits||'Pendiente de registro',x.limitations||'Pendiente de registro',x.risks||'Pendiente de registro'
     ]),[45,75,68,61,54,75,49,42,42],{font:5.55,alt:true});
+    subheading('Costos mensuales consolidados');
+    table(['Concepto','AWS','Microsoft Azure','Google Cloud'],[
+      ['Cotización base','19,18 USD','41,62 USD','23,12 USD'],
+      ['IPv4 pública adicional','3,65 USD','3,65 USD provisional','3,65 USD estimado'],
+      ['Snapshots adicionales','2,50 USD','Incluidos en cotización base','2,50 USD estimado'],
+      ['Total mensual','25,33 USD','45,27 USD provisional','29,27 USD estimado'],
+      ['Total anual','303,96 USD','543,24 USD provisional','351,24 USD estimado']
+    ],[105,137,137,137],{font:6.5,alt:true});
+    subheading('Configuración de infraestructura');
+    table(['Característica','AWS','Microsoft Azure','Google Cloud'],[
+      ['Instancias','2 t3.micro','2 B1ms','2 e2-micro'],
+      ['RAM por instancia','1 GiB','2 GiB','1 GiB'],
+      ['Almacenamiento por instancia','25 GiB','32 GiB','25 GiB'],
+      ['Almacenamiento total','50 GiB','64 GiB','50 GiB'],
+      ['Sistema operativo','Ubuntu/Linux','Ubuntu/Linux','Ubuntu/Linux'],
+      ['Horas mensuales','730','730','730'],
+      ['Región','us-east-1','East US','us-east4']
+    ],[105,137,137,137],{font:6.5,alt:true});
+    paragraph('Las cifras son estimaciones realizadas el 10-12-2026 y no constituyen facturas reales ni precios consultados automáticamente. No incluyen impuestos ni cargos adicionales por tráfico.');
     subheading('Selección');
     paragraph(`Proveedor seleccionado: ${state.cloud.selectedProvider||'Pendiente de registro'}.`);
     paragraph(`Justificación: ${state.cloud.justification||'Pendiente de justificación técnica y verificable.'}`);
@@ -305,9 +324,20 @@ window.SGLocalPDF = (() => {
     table(['Grupo','Puerto','Origen','Propósito','Estado','Evidencia'],(state.implementation?.securityGroups||[]).map(x=>[x.group,`${x.protocol||''} ${x.port||''}`,x.source,x.purpose,x.status,x.evidence||'Pendiente de evidencia']),[75,72,125,122,58,59],{font:6.3,alt:true});
     subheading('Hardening comparativo');
     const web=(state.hardening?.web||[]), db=(state.hardening?.db||[]);
-    const hardeningNames=[...new Map([...web.map(x=>[x.title,x]),...db.map(x=>[x.title,x])].map(([title,x])=>[title,{title,...(x||{})}])).keys()];
+    const normalizeHardeningTitle=title=>{
+      if(/^MaxAuthTries/.test(title)) return 'MaxAuthTries 3';
+      if(/^ClientAliveInterval/.test(title)) return 'ClientAliveInterval 300';
+      if(/^ClientAliveCountMax/.test(title)) return 'ClientAliveCountMax 2';
+      if(/^MaxSessions/.test(title)) return 'MaxSessions 2';
+      if(/^AllowGroups/.test(title)) return 'AllowGroups';
+      if(/MFA|TOTP/.test(title)) return 'MFA administrativo';
+      return title;
+    };
+    const webByTitle=new Map(web.map(x=>[normalizeHardeningTitle(x.title),x]));
+    const dbByTitle=new Map(db.map(x=>[normalizeHardeningTitle(x.title),x]));
+    const hardeningNames=[...new Set([...webByTitle.keys(),...dbByTitle.keys()])];
     table(['Configuración','WEB-08','BD-08'],hardeningNames.map(title=>{
-      const w=web.find(x=>x.title===title), d=db.find(x=>x.title===title);
+      const w=webByTitle.get(title), d=dbByTitle.get(title);
       return [title,
         w?(w.done?'Verificado':'Pendiente'): 'No aplica',
         d?(d.done?'Verificado':'Pendiente'): 'No aplica'];
