@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const KEY = 'sgisi08_eva4_preciso_v1';
-  const DATA_REVISION = '2026-12-10-definitivo-v1';
+  const DATA_REVISION = '2026-12-10-entrega-v1';
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const today = () => new Date().toISOString().slice(0,10);
@@ -304,9 +304,8 @@
       });
     }
   }
-  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}if(saved){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json?v=2026-12-10-definitivo-v1');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
+  async function load(){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null');}catch{}const previousRevision=localStorage.getItem('sgisi08_data_revision');if(saved&&previousRevision===DATA_REVISION){state=mergeDefaults(defaultState(),saved);}else{state=mergeDefaults(defaultState(),window.SGSeed||{});try{const r=await fetch('data/proyecto-08.json?v=2026-12-10-entrega-v1');if(r.ok){const initial=await r.json();const attachments=initial.evidenceFiles||[];delete initial.evidenceFiles;state=mergeDefaults(state,initial);for(const f of attachments)if(f?.id&&typeof f.data==='string'&&/^data:[^,]*;base64,[A-Za-z0-9+/=]*$/.test(f.data))await idbPut(f);}}catch{}}
     state.planning ||= {tasks:[],milestones:[]}; state.problem ||= {actors:[],characteristics:[],requirements:[],dependencies:[],limitations:[]};state.cloud ||= {alternatives:[]};state.implementation ||= {configurations:[],securityGroups:[],availability:[],components:[],architecture:{}};state.implementation.components ||= [];state.validation ||= {tests:[],findings:[]};state.evaluation ||= {cia:{},risks:[],governance:[],improvements:[]};state.evidence ||= [];state.activity ||= [];state.hardening ||= {web:[],db:[]};
-    const previousRevision=localStorage.getItem('sgisi08_data_revision');
     sanitizeLegacyState();
     ['web','db'].forEach(k=>{state.hardening[k]=(state.hardening[k]||[]).map(x=>typeof x==='string'?{title:x,detail:'Pendiente de evidencia.',done:false}:Array.isArray(x)?{title:x[0],detail:x[1],done:false}:x);});
     syncForms();
