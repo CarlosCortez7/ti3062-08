@@ -1,0 +1,31 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+**/app.ini
+**/app.ini.local
+*.pem
+*.key
+*.p12
+*.pfx
+*_private*
+*secret*
+
+# Evidencias locales exportadas (usar data/proyecto-08.json de forma consciente)
+*.log
+*.dump
+*.sql.gz
+
+# Herramientas
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+vendor/
+*.tmp
+*.bak
+
+# Paquetes y respaldos locales
+/ec2-case-app.zip
+/proyecto-08-respaldo.json
