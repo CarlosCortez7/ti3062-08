@@ -5,38 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08111f">
   <meta name="description" content="SGISI-08 · Sistema de gestión, planificación, evidencias, validación NIST y generación del informe técnico integral TI3062.">
-  <title>SGISI-08 · Project Security Workspace</title>
-  <link rel="stylesheet" href="assets/css/app.css">
-  <script defer src="assets/js/pdf-local.js"></script>
-  <script defer src="assets/js/pdf.js"></script>
+  <title>SGISI-08 · Espacio de trabajo de seguridad</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2026-12-10-final">
+  <script defer src="assets/js/topology.js?v=2026-12-10-final"></script>
+  <script defer src="assets/js/pdf-local.js?v=2026-12-10-final"></script>
+  <script defer src="assets/js/pdf.js?v=2026-12-10-final"></script>
   <script defer src="assets/js/seed.js?v=2026-12-10-cierre-final-v2"></script>
   <script defer src="assets/js/nist-controls.js"></script>
-  <script defer src="assets/js/app.js?v=2026-12-10-cierre-final-v2"></script>
+  <script defer src="assets/js/app.js?v=2026-12-10-final"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#dashboard" aria-label="SGISI-08 inicio">
       <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 9v10c0 9-6 14-15 18C11 33 5 28 5 19V9z"/><path d="m12 20 5 5 11-12"/></svg></span>
-      <span><b>SGISI<span>-08</span></b><small>PROJECT SECURITY WORKSPACE</small></span>
+      <span><b>SGISI<span>-08</span></b><small>ESPACIO DE SEGURIDAD</small></span>
     </a>
     <div class="workspace-label">ESPACIO DE TRABAJO <span class="live-dot"></span></div>
     <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-      <a class="nav-link active" href="#dashboard" data-nav="dashboard"><i>◫</i> Resumen del proyecto</a>
+      <a class="nav-link active" href="#dashboard" data-nav="dashboard"><i aria-hidden="true">◫</i> Resumen del proyecto</a>
       <div class="nav-caption">PLANIFICACIÓN</div>
-      <a class="nav-link" href="#project" data-nav="project"><i>◈</i> Datos del proyecto</a>
-      <a class="nav-link" href="#planning" data-nav="planning"><i>☷</i> Hitos y tareas</a>
-      <a class="nav-link" href="#problem" data-nav="problem"><i>⌕</i> Problema y requisitos</a>
-      <a class="nav-link" href="#cloud" data-nav="cloud"><i>☁</i> Análisis cloud</a>
-      <a class="nav-link" href="#costs" data-nav="costs"><i>▤</i> Costos cloud</a>
+      <a class="nav-link" href="#project" data-nav="project"><i aria-hidden="true">◈</i> Datos del proyecto</a>
+      <a class="nav-link" href="#planning" data-nav="planning"><i aria-hidden="true">☷</i> Hitos y tareas</a>
+      <a class="nav-link" href="#problem" data-nav="problem"><i aria-hidden="true">⌕</i> Problema y requisitos</a>
+      <a class="nav-link" href="#cloud" data-nav="cloud"><i aria-hidden="true">☁</i> Análisis cloud</a>
+      <a class="nav-link" href="#costs" data-nav="costs"><i aria-hidden="true">▤</i> Costos cloud</a>
       <div class="nav-caption">SEGURIDAD E IMPLEMENTACIÓN</div>
-      <a class="nav-link" href="#nist" data-nav="nist"><i>⬡</i> Controles NIST</a>
-      <a class="nav-link" href="#implementation" data-nav="implementation"><i>⌘</i> Infraestructura</a>
-      <a class="nav-link" href="#evidence" data-nav="evidence"><i>▧</i> Evidencias</a>
-      <a class="nav-link" href="#validation" data-nav="validation"><i>✓</i> Pruebas P1–P8</a>
-      <a class="nav-link" href="#governance" data-nav="governance"><i>◉</i> Riesgos y Gobierno TI</a>
+      <a class="nav-link" href="#nist" data-nav="nist"><i aria-hidden="true">⬡</i> Controles NIST</a>
+      <a class="nav-link" href="#implementation" data-nav="implementation"><i aria-hidden="true">⌘</i> Infraestructura</a>
+      <a class="nav-link" href="#evidence" data-nav="evidence"><i aria-hidden="true">▧</i> Evidencias</a>
+      <a class="nav-link" href="#validation" data-nav="validation"><i aria-hidden="true">✓</i> Pruebas P1–P8</a>
+      <a class="nav-link" href="#governance" data-nav="governance"><i aria-hidden="true">◉</i> Riesgos y Gobierno TI</a>
       <div class="nav-caption">ENTREGABLES</div>
-      <a class="nav-link" href="#report" data-nav="report"><i>▥</i> Informe técnico PDF</a>
+      <a class="nav-link" href="#report" data-nav="report"><i aria-hidden="true">▥</i> Informe técnico PDF</a>
     </nav>
     <div class="sidebar-bottom">
       <div class="save-indicator"><span class="live-dot"></span><span id="save-state">Guardado local</span></div>
@@ -44,14 +46,14 @@
     </div>
   </aside>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <header class="topbar">
-      <button class="icon-btn mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+      <button class="icon-btn mobile-menu" id="mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Menú principal">☰</button>
       <div class="breadcrumbs"><span>SGISI-08</span><span class="crumb-sep">/</span><b id="current-section">PANEL GENERAL</b></div>
       <div class="top-actions">
         <span class="local-pill"><span class="live-dot"></span> DATOS LOCALES</span>
         <button class="btn btn-quiet btn-sm" id="export-json">↓ Exportar JSON</button>
-        <label class="btn btn-quiet btn-sm file-label" for="import-json">↑ Importar JSON</label>
+        <button class="btn btn-quiet btn-sm" id="pick-import" type="button">↑ Importar JSON</button>
         <input id="import-json" type="file" accept="application/json,.json" hidden>
       </div>
     </header>
@@ -64,10 +66,8 @@
           <p>Planificación, infraestructura cloud, controles de seguridad y validación técnica del proyecto SGISI-08.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#report">Preparar informe <span>↗</span></a><a class="btn btn-outline" href="#planning">Continuar planificación</a></div>
         </div>
-        <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core">08</div><span class="orbit-node node-a">NIST</span><span class="orbit-node node-b">AWS</span><span class="orbit-node node-c">CIA</span></div>
-        <div class="hero-foot"><span>TI3062 · EVALUACIÓN 4</span><span>UNIDADES 1 + 2 + 3</span><span>IDENTIFICADOR NN = 08</span></div>
       </div>
-      <div class="section-heading project-links-heading"><div><div class="eyebrow">PROJECT LINKS</div><h2>Enlaces del proyecto</h2></div></div>
+      <div class="section-heading project-links-heading"><div><h2>Enlaces del proyecto</h2></div></div>
       <div class="project-links-grid">
         <article class="surface-card project-link-card">
           <div class="project-link-icon">⌘</div><div><h3>Repositorio GitHub</h3><p>Código fuente y documentación del proyecto.</p></div>
@@ -78,16 +78,18 @@
           <a class="btn btn-outline btn-sm" data-project-link="applicationUrl" target="_blank" rel="noopener noreferrer">Abrir aplicación ↗</a>
         </article>
       </div>
-      <div class="section-heading"><div><div class="eyebrow">PROJECT PULSE</div><h2>Estado del proyecto</h2><p>Indicadores calculados desde los registros registrados.</p></div><button class="btn btn-outline btn-sm" data-action="refresh">↻ Actualizar indicadores</button></div>
-      <div class="metric-grid">
+      <div class="section-heading"><div><h2>Estado del proyecto</h2></div><button class="btn btn-outline btn-sm" data-action="refresh">↻ Actualizar indicadores</button></div>
+      <div class="metric-grid dashboard-metrics">
         <article class="metric-card"><div class="metric-top"><span>AVANCE DE TAREAS</span><span class="metric-icon cyan">◷</span></div><strong id="metric-progress">0%</strong><div class="meter"><span id="metric-progress-bar"></span></div><small id="metric-task-caption">0 de 0 tareas completadas</small></article>
-        <article class="metric-card"><div class="metric-top"><span>CONTROLES NIST</span><span class="metric-icon purple">⬡</span></div><strong id="metric-controls">0</strong><div class="metric-foot"><span id="metric-control-caption">0 verificados</span><span class="mini-status">Catálogo vivo</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>CONTROLES NIST</span><span class="metric-icon purple">⬡</span></div><strong id="metric-controls">0</strong><div class="metric-foot"><span id="metric-control-caption">0 verificados</span></div></article>
         <article class="metric-card"><div class="metric-top"><span>PRUEBAS APROBADAS</span><span class="metric-icon green">✓</span></div><strong id="metric-tests">0/8</strong><div class="metric-foot"><span id="metric-test-caption">0 pendientes</span><span class="mini-status">P1–P8</span></div></article>
-        <article class="metric-card"><div class="metric-top"><span>RIESGOS RESIDUALES</span><span class="metric-icon amber">⚠</span></div><strong id="metric-risks">0</strong><div class="metric-foot"><span id="metric-risk-caption">0 altos / críticos</span><span class="mini-status">Seguimiento</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>RIESGOS RESIDUALES</span><span class="metric-icon amber">⚠</span></div><strong id="metric-risks">0</strong><div class="metric-foot"><span id="metric-risk-caption">0 altos / críticos</span></div></article>
+        <article class="metric-card"><div class="metric-top">HITOS COMPLETADOS</div><strong id="metric-milestones">0/0</strong><a href="#planning">Ver planificación</a></article>
+        <article class="metric-card"><div class="metric-top">EVIDENCIAS</div><strong id="metric-evidence">0</strong><a href="#evidence">Ver galería</a></article>
       </div>
       <div class="dashboard-grid">
-        <article class="surface-card progress-card"><div class="card-heading"><div><div class="eyebrow">READINESS</div><h3>Preparación del entregable</h3></div><span class="tag tag-blue" id="readiness-label">En preparación</span></div><div class="readiness-layout"><div class="readiness-ring" id="readiness-ring"><div><b id="readiness-value">0%</b><small>completitud</small></div></div><div class="readiness-list" id="readiness-list">        </div></div><p class="subtle-note">La preparación se calcula desde los registros y evidencias vinculados.</p></article>
-        <article class="surface-card quick-card"><div class="card-heading"><div><div class="eyebrow">QUICK ACTIONS</div><h3>Accesos rápidos</h3></div><span class="tag">Workspace</span></div><div class="quick-grid"><a href="#problem"><span>＋</span><b>Requerimiento</b><small>Registrar RF / RNF</small></a><a href="#nist"><span>⬡</span><b>Control NIST</b><small>Agregar y relacionar</small></a><a href="#evidence"><span>▧</span><b>Evidencia</b><small>Adjuntar archivo</small></a><a href="#validation"><span>✓</span><b>Validar prueba</b><small>Registrar P1–P8</small></a></div></article>
+        <article class="surface-card progress-card"><div class="card-heading"><div><div class="eyebrow">ESTADO DOCUMENTAL</div><h3>Preparación del entregable</h3></div><span class="tag tag-blue" id="readiness-label">En preparación</span></div><div class="readiness-layout"><div class="readiness-ring" id="readiness-ring"><div><b id="readiness-value">0%</b><small>completitud</small></div></div><div class="readiness-list" id="readiness-list">        </div></div><p class="subtle-note">La preparación se calcula desde los registros y evidencias vinculados.</p></article>
+        <article class="surface-card quick-card"><div class="card-heading"><div><div class="eyebrow">HERRAMIENTAS</div><h3>Accesos rápidos</h3></div><span class="tag">Proyecto</span></div><div class="quick-grid"><a href="#problem"><span>＋</span><b>Requerimiento</b><small>Registrar RF / RNF</small></a><a href="#nist"><span>⬡</span><b>Control NIST</b><small>Agregar y relacionar</small></a><a href="#evidence"><span>▧</span><b>Evidencia</b><small>Adjuntar archivo</small></a><a href="#validation"><span>✓</span><b>Validar prueba</b><small>Registrar P1–P8</small></a></div></article>
       </div>
     </section>
 
@@ -95,6 +97,16 @@
       <div class="section-heading"><div><div class="eyebrow">PROJECT IDENTITY</div><h2>Datos del proyecto</h2><p>Identificación que aparecerá en la portada del informe técnico.</p></div><span class="tag tag-blue">Sección 0 · Portada</span></div>
       <article class="surface-card"><form id="project-form" class="form-grid">
         <label>Nombre del proyecto<input name="name" required maxlength="140"></label><label>Estudiante<input name="student" placeholder="Nombre y apellidos"></label><label>Número de lista<input name="listNumber" value="08" readonly></label><label>URL del sistema<input name="systemUrl" type="url" placeholder="https://ti3062-08.pages.dev"></label><label>URL del repositorio<input name="repositoryUrl" type="url" placeholder="https://github.com/usuario/ti3062-08"></label><label class="span-2">Descripción ejecutiva<textarea name="summary" rows="3" placeholder="Resumen del propósito y alcance del proyecto"></textarea></label>
+        <label>Título del informe<input name="reportTitle" type="text" maxlength="140"></label>
+        <label>Subtítulo del informe<input name="reportSubtitle" type="text" maxlength="140"></label>
+        <label>Carrera<input name="career" type="text" maxlength="140"></label>
+        <label>Asignatura<input name="course" type="text" maxlength="140"></label>
+        <label>Profesor<input name="instructor" type="text" maxlength="140"></label>
+        <label>Institución<input name="institution" type="text" maxlength="140"></label>
+        <label>Sede<input name="campus" type="text" maxlength="140"></label>
+        <label>Evaluación<input name="assessment" type="text" maxlength="140"></label>
+        <label>Modalidad<input name="modality" type="text" maxlength="140"></label>
+        <label>Entrega registrada<input name="dueDate" type="date" maxlength="140"></label>
         <div class="form-actions span-2"><button class="btn btn-primary" type="submit">Guardar datos del proyecto</button></div>
       </form></article>
       <div class="notice notice-info"><b>Identificador:</b> el proyecto utiliza NN = 08 en nombres, hostnames y direccionamiento. En IPv4, el octeto se representa como decimal <code>10.8.x.x</code>, no como <code>10.08.x.x</code>.</div>
@@ -104,20 +116,21 @@
       <div class="section-heading"><div><div class="eyebrow">01 · PROJECT MANAGEMENT</div><h2>Hitos y tareas</h2><p>Cada tarea contempla responsable, rol, fechas, dependencia y estado.</p></div><button class="btn btn-primary" data-add="tasks">＋ Nueva tarea</button></div>
       <div class="metric-grid compact-metrics"><article class="metric-card"><small>TAREAS TOTALES</small><strong id="task-total">0</strong></article><article class="metric-card"><small>COMPLETADAS</small><strong id="task-done">0</strong></article><article class="metric-card"><small>EN CURSO</small><strong id="task-progress-count">0</strong></article><article class="metric-card"><small>VENCIDAS</small><strong id="task-overdue">0</strong></article></div>
       <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Hitos del proyecto</h3><p>Fases principales y entregables.</p></div><button class="btn btn-outline btn-sm" data-add="milestones">＋ Hito</button></div><div id="milestones-list" class="record-list"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Distribución por rol</h3><p>Administración, desarrollo y auditoría.</p></div></div><div id="role-summary" class="role-summary"></div></article></div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Plan de trabajo</h3><p>Busca, filtra, edita o elimina tareas.</p></div><div class="inline-tools"><input id="task-search" class="search-input" placeholder="Buscar tarea…"><select id="task-filter"><option value="">Todos los estados</option><option>Pendiente</option><option>En progreso</option><option>Bloqueada</option><option>Completada</option></select></div></div><div id="tasks-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><h3>Cronograma de tareas</h3></div><div id="planning-timeline"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Plan de trabajo</h3><p>Busca, filtra, edita o elimina tareas.</p></div><div class="inline-tools"><input id="task-search" aria-label="Buscar tarea" class="search-input" placeholder="Buscar tarea…"><select id="task-filter" aria-label="Estado de tarea"><option value="">Todos los estados</option><option>Pendiente</option><option>En progreso</option><option>Bloqueada</option><option>Completada</option></select></div></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="tasks-table" class="table-wrap"></div></article>
     </section>
 
     <section class="view" id="problem">
       <div class="section-heading"><div><div class="eyebrow">02 · PROBLEM & REQUIREMENTS</div><h2>Problemática y requerimientos</h2><p>Contexto, actores, procesos afectados, características, necesidades críticas, dependencias y limitaciones.</p></div><span class="tag tag-blue">Sección 2</span></div>
       <article class="surface-card"><form id="problem-form" class="form-grid"><label class="span-2">Contexto y problemática<textarea name="context" rows="5" placeholder="Describe el problema, entorno, situación actual y motivación del proyecto"></textarea></label><label class="span-2">Procesos afectados<textarea name="processes" rows="3" placeholder="Procesos de negocio / operación afectados"></textarea></label><label class="span-2">Necesidades críticas<textarea name="criticalNeeds" rows="3" placeholder="Necesidades de confidencialidad, integridad, disponibilidad, continuidad, etc."></textarea></label><div class="form-actions span-2"><button class="btn btn-primary" type="submit">Guardar problemática</button></div></form></article>
       <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Actores</h3><p>Personas, áreas y sistemas involucrados.</p></div><button class="btn btn-outline btn-sm" data-add="actors">＋ Actor</button></div><div id="actors-list" class="record-list"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Características clave</h3><p>Entre 3 y 5 características ligadas al diseño.</p></div><button class="btn btn-outline btn-sm" data-add="characteristics">＋ Característica</button></div><div id="characteristics-list" class="record-list"></div></article></div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Requerimientos funcionales y no funcionales</h3><p>Identificadores RF-XX / RNF-XX, prioridad, aceptación y controles asociados.</p></div><button class="btn btn-primary btn-sm" data-add="requirements">＋ Requerimiento</button></div><div id="requirements-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Requerimientos funcionales y no funcionales</h3><p>Identificadores RF-XX / RNF-XX, prioridad, aceptación y controles asociados.</p></div><button class="btn btn-primary btn-sm" data-add="requirements">＋ Requerimiento</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="requirements-table" class="table-wrap"></div></article>
       <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Dependencias</h3><p>Técnicas, organizacionales y externas.</p></div><button class="btn btn-outline btn-sm" data-add="dependencies">＋ Dependencia</button></div><div id="dependencies-list" class="record-list"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Limitaciones</h3><p>Restricciones y su impacto arquitectónico.</p></div><button class="btn btn-outline btn-sm" data-add="limitations">＋ Limitación</button></div><div id="limitations-list" class="record-list"></div></article></div>
     </section>
 
     <section class="view" id="cloud">
       <div class="section-heading"><div><div class="eyebrow">03 · CLOUD & MULTICLOUD</div><h2>Análisis de alternativas cloud</h2><p>Compara al menos dos proveedores por servicio equivalente, seguridad, disponibilidad, costo, beneficios, limitaciones y riesgos.</p></div><button class="btn btn-primary" data-add="alternatives">＋ Agregar proveedor</button></div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Comparación multicloud</h3><p>Servicios equivalentes, seguridad, disponibilidad y costos registrados.</p></div><span class="tag">AWS · Azure · GCP</span></div><div id="alternatives-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Comparación multicloud</h3><p>Servicios equivalentes, seguridad, disponibilidad y costos registrados.</p></div><span class="tag">AWS · Azure · GCP</span></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="alternatives-table" class="table-wrap"></div></article>
       <article class="surface-card"><form id="cloud-form" class="form-grid"><label>Proveedor seleccionado<select name="selectedProvider"><option>AWS</option><option>Microsoft Azure</option><option>Google Cloud Platform</option><option>Otro</option></select></label><label class="span-2">Justificación de selección<textarea name="justification" rows="4" placeholder="Relaciona la decisión con RF/RNF, seguridad, disponibilidad, costos, riesgos y Gobierno TI"></textarea></label><div class="form-actions span-2"><button class="btn btn-primary" type="submit">Guardar selección cloud</button></div></form></article>
       <div class="calculator-links"><a href="https://calculator.aws/" target="_blank" rel="noopener">Calculadora AWS ↗</a><a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" rel="noopener">Calculadora Azure ↗</a><a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Calculadora Google Cloud ↗</a></div>
     </section>
@@ -132,7 +145,7 @@
       </article>
       <article class="surface-card">
         <div class="card-heading"><div><h3>Costos mensuales y anuales</h3><p>Los totales anuales se calculan multiplicando el costo mensual por 12.</p></div></div>
-        <div id="cost-summary-table" class="table-wrap"></div>
+        <div role="region" tabindex="0" aria-label="Tabla desplazable" id="cost-summary-table" class="table-wrap"></div>
       </article>
       <article class="surface-card">
         <div class="card-heading"><div><h3>Desglose económico</h3><p>Componentes registrados para cada configuración cotizada.</p></div></div>
@@ -140,7 +153,7 @@
       </article>
       <article class="surface-card">
         <div class="card-heading"><div><h3>Infraestructura cotizada</h3><p>Configuraciones de referencia; no son completamente equivalentes.</p></div></div>
-        <div id="cost-infrastructure-table" class="table-wrap"></div>
+        <div role="region" tabindex="0" aria-label="Tabla desplazable" id="cost-infrastructure-table" class="table-wrap"></div>
       </article>
       <article class="surface-card">
         <div class="card-heading"><div><h3>Calculadoras oficiales y fuentes</h3><p>Enlaces oficiales utilizados como referencia.</p></div></div>
@@ -157,35 +170,29 @@
     <section class="view" id="nist">
       <div class="section-heading"><div><div class="eyebrow">04 · NIST SP 800-53 REV. 5</div><h2>Controles NIST aplicados</h2><p>Mapeo directo entre el control y lo configurado realmente en SGISI-08.</p></div><button class="btn btn-primary" data-add="controls">＋ Nuevo control</button></div>
       <div class="nist-summary" id="nist-summary"></div>
-      <div class="nist-toolbar"><div class="nist-tabs" id="nist-tabs" role="tablist" aria-label="Categorías NIST" style="width:100%;max-width:100%;overflow-x:auto"><button class="nist-tab active" data-nist-category="Todas">Todas</button><button class="nist-tab" data-nist-category="Identidad">Identidad</button><button class="nist-tab" data-nist-category="Acceso remoto">Acceso remoto</button><button class="nist-tab" data-nist-category="Red">Red</button><button class="nist-tab" data-nist-category="Auditoría">Auditoría</button><button class="nist-tab" data-nist-category="Aplicación">Aplicación</button><button class="nist-tab" data-nist-category="Continuidad">Continuidad</button></div><input id="control-search" class="search-input" placeholder="Buscar control o componente…"></div>
+      <div class="nist-toolbar"><div class="nist-tabs" id="nist-tabs" role="tablist" aria-label="Categorías NIST" style="width:100%;max-width:100%;overflow-x:auto"><button class="nist-tab active" data-nist-category="Todas">Todas</button><button class="nist-tab" data-nist-category="Identidad">Identidad</button><button class="nist-tab" data-nist-category="Acceso remoto">Acceso remoto</button><button class="nist-tab" data-nist-category="Red">Red</button><button class="nist-tab" data-nist-category="Auditoría">Auditoría</button><button class="nist-tab" data-nist-category="Aplicación">Aplicación</button><button class="nist-tab" data-nist-category="Continuidad">Continuidad</button></div><input id="control-search" aria-label="Buscar control" class="search-input" placeholder="Buscar control o componente…"></div>
       <div id="nist-controls-grid" class="nist-controls-grid"></div>
-      <article class="surface-card nist-register"><div class="card-heading"><div><h3>Registro de controles</h3><p id="control-count">0 controles</p></div></div><div class="filter-row"><select id="control-layer-filter"><option value="">Todas las capas</option><option>Identidad</option><option>Red</option><option>Aplicación</option><option>Proveedor</option></select><select id="control-status-filter"><option value="">Todos los estados</option><option>Por validar</option><option>Aplicable</option><option>Implementado</option><option>Parcial</option><option>Pendiente</option><option>No aplica</option><option>Brecha</option></select></div><div id="controls-table" class="table-wrap"></div></article>
+      <article class="surface-card nist-register"><div class="card-heading"><div><h3>Registro de controles</h3><p id="control-count">0 controles</p></div></div><div class="filter-row"><select id="control-layer-filter" aria-label="Capa del control"><option value="">Todas las capas</option><option>Identidad</option><option>Red</option><option>Aplicación</option><option>Proveedor</option></select><select id="control-status-filter" aria-label="Estado del control"><option value="">Todos los estados</option><option>Por validar</option><option>Aplicable</option><option>Implementado</option><option>Parcial</option><option>Pendiente</option><option>No aplica</option><option>Brecha</option></select></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="controls-table" class="table-wrap"></div></article>
     </section>
 
     <section class="view" id="implementation">
       <div class="section-heading"><div><div class="eyebrow">05 · IMPLEMENTATION</div><h2>Infraestructura e implementación</h2><p>Topología AWS, Security Groups, hardening de ambas instancias, disponibilidad y bitácora de configuración.</p></div><span class="tag tag-blue">Sección 5</span></div>
-      <article class="surface-card architecture-card"><div class="card-heading"><div><h3>Arquitectura AWS de SGISI-08</h3><p>Haz clic en cada elemento para ver su función y protección.</p></div><span class="tag tag-blue">AWS · 10.8.0.0/16</span></div><form id="architecture-form" class="form-grid architecture-form"><label>Nombre VPC<input name="vpc" value="VPC-08"></label><label>CIDR VPC<input name="vpcCidr" value="10.8.0.0/16"></label><label>Subred pública<input name="publicSubnet" value="10.8.1.0/24"></label><label>Subred privada<input name="privateSubnet" value="10.8.2.0/24"></label><label>Región AWS<input name="region" value="us-east-1"></label><label>Zona de disponibilidad<input name="az" placeholder="us-east-1a"></label><label>Hostname WEB<input name="webHostname" value="web-08"></label><label>IP privada WEB<input name="webIp" value="10.8.1.10"></label><label>Hostname BD<input name="dbHostname" value="bd-08"></label><label>IP privada BD<input name="dbIp" value="10.8.2.10"></label><label>Internet Gateway<input name="internetGateway" value="IGW-08"></label><label class="span-2">Justificación de la zona de disponibilidad<textarea name="azJustification" rows="2" placeholder="Justifica la AZ según latencia, disponibilidad, restricciones de Academy y arquitectura."></textarea></label><label class="check-field"><input type="checkbox" name="privateNoInternet" checked> Subred privada sin salida a Internet (estado final)</label><div class="form-actions"><button class="btn btn-outline btn-sm" type="submit">Guardar topología</button></div></form>
-      <div class="infra-layout"><div class="architecture-diagram" id="architecture-diagram">
-        <div class="flow-layer public-entry"><button class="infra-node internet-node" data-infra="internet"><span>◎</span><b>Internet</b><small>Entrada de usuarios</small></button><span class="flow-arrow">→</span><button class="infra-node eip-node" data-infra="eip"><span>IP</span><b>Elastic IP</b><small>web-08 pública</small></button></div>
-        <div class="igw-line" data-arch="internetGateway">Internet Gateway · IGW-08</div>
-        <div class="vpc-frame"><div class="vpc-title" data-arch="vpc">VPC-08 · 10.8.0.0/16</div><div class="subnet-grid">
-          <button class="subnet public infra-subnet" data-infra="public"><span class="subnet-label" data-arch="publicSubnet">SUBRED PÚBLICA · 10.8.1.0/24</span><span class="ec2-node"><span>WEB</span><b data-arch="webHostname">web-08</b><small>Apache2 + PHP</small><small data-arch="webIp">10.8.1.10</small></span><span class="sg-label">UFW · sg-web-08 · 80/443/22 admin</span></button>
-          <div class="data-flow"><span>3306 privado</span><b>→</b></div>
-          <button class="subnet private infra-subnet" data-infra="private"><span class="subnet-label" data-arch="privateSubnet">SUBRED PRIVADA · 10.8.2.0/24</span><span class="ec2-node db"><span>DB</span><b data-arch="dbHostname">bd-08</b><small>MariaDB</small><small data-arch="dbIp">10.8.2.10</small></span><span class="sg-label">Sin IP pública · UFW · app08</span></button>
-        </div></div>
-        <div class="control-rail"><button data-infra="mfa"><span>⌁</span><b>MFA / TOTP</b></button><button data-infra="ssh"><span>⌘</span><b>SSH seguro</b></button><button data-infra="firewall"><span>◈</span><b>UFW + SG</b></button><button data-infra="luks"><span>◆</span><b>LUKS</b></button><button data-infra="audit"><span>≋</span><b>auditd + logs</b></button></div>
-      </div><aside class="infra-detail" id="infra-detail" aria-live="polite"><div class="eyebrow">Detalle seleccionado</div><h3>Arquitectura SGISI-08</h3><p>Seleccione un componente para revisar su función y los controles asociados.</p><div class="infra-detail-list"><span><i></i>Capa pública</span><span><i></i>Capa privada</span><span><i></i>Control administrativo</span></div></aside></div></article>
-      <article class="surface-card"><div class="card-heading"><div><h3>Componentes con control de acceso</h3><p>Usuarios, roles, API, base de datos y endpoints; cada componente debe indicar su función protectora.</p></div><button class="btn btn-outline btn-sm" data-add="components">＋ Componente</button></div><div id="components-table" class="table-wrap"></div></article>
-      <article class="surface-card"><div class="card-heading"><div><h3>Security Groups</h3><p>Reglas de acceso configuradas por instancia.</p></div><button class="btn btn-outline btn-sm" data-add="securityGroups">＋ Regla</button></div><div id="security-groups-table" class="table-wrap"></div></article>
+      <article class="surface-card architecture-card"><div class="card-heading"><div><h3>Arquitectura AWS de SGISI-08</h3><p>Flujos de entrada, acceso administrativo y comunicación privada documentados.</p></div><span class="tag tag-blue">AWS</span></div><form id="architecture-form" class="form-grid architecture-form"><label>Nombre VPC<input name="vpc" value="VPC-08"></label><label>CIDR VPC<input name="vpcCidr" value="10.8.0.0/16"></label><label>Subred pública<input name="publicSubnet" value="10.8.1.0/24"></label><label>Subred privada<input name="privateSubnet" value="10.8.2.0/24"></label><label>Región AWS<input name="region" value="us-east-1"></label><label>Zona de disponibilidad<input name="az" placeholder="us-east-1a"></label><label>Hostname WEB<input name="webHostname" value="web-08"></label><label>IP privada WEB<input name="webIp" value="10.8.1.10"></label><label>Hostname BD<input name="dbHostname" value="bd-08"></label><label>IP privada BD<input name="dbIp" value="10.8.2.10"></label><label>Internet Gateway<input name="internetGateway" value="IGW-08"></label><label class="span-2">Justificación de la zona de disponibilidad<textarea name="azJustification" rows="2" placeholder="Justifica la AZ según latencia, disponibilidad, restricciones de Academy y arquitectura."></textarea></label><label class="check-field"><input type="checkbox" name="privateNoInternet" checked> Subred privada sin salida a Internet (estado final)</label><div class="form-actions"><button class="btn btn-outline btn-sm" type="submit">Guardar topología</button></div></form>
+      <div class="infra-layout">
+        <figure class="architecture-diagram" id="architecture-diagram"></figure>
+        <aside class="infra-detail" id="infra-detail" aria-live="polite"><h3>Controles de infraestructura</h3><p>Selecciona un control para consultar su función.</p></aside>
+      </div><div class="control-rail"><button data-infra="mfa"><span>⌁</span><b>MFA / TOTP</b></button><button data-infra="ssh"><span>⌘</span><b>SSH seguro</b></button><button data-infra="firewall"><span>◈</span><b>UFW + SG</b></button><button data-infra="luks"><span>◆</span><b>LUKS</b></button><button data-infra="audit"><span>≋</span><b>auditd + logs</b></button></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Componentes con control de acceso</h3><p>Usuarios, roles, API, base de datos y endpoints; cada componente debe indicar su función protectora.</p></div><button class="btn btn-outline btn-sm" data-add="components">＋ Componente</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="components-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Security Groups</h3><p>Reglas de acceso configuradas por instancia.</p></div><button class="btn btn-outline btn-sm" data-add="securityGroups">＋ Regla</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="security-groups-table" class="table-wrap"></div></article>
       <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Hardening de WEB-08</h3><span class="tag">Ubuntu · EC2 pública</span></div></div><div id="web-hardening" class="hardening-list"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Hardening de BD-08</h3><span class="tag">Ubuntu · EC2 privada</span></div></div><div id="db-hardening" class="hardening-list"></div></article></div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Bitácora de implementación</h3><p>Registro por fecha, responsable, componente, comando/archivo y evidencia.</p></div><button class="btn btn-primary btn-sm" data-add="configurations">＋ Configuración</button></div><div id="configurations-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Bitácora de implementación</h3><p>Registro por fecha, responsable, componente, comando/archivo y evidencia.</p></div><button class="btn btn-primary btn-sm" data-add="configurations">＋ Configuración</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="configurations-table" class="table-wrap"></div></article>
       <article class="surface-card"><div class="card-heading"><div><h3>Disponibilidad y respaldo</h3><p>Registrar zona de disponibilidad, backup diario, restauración probada y snapshots.</p></div><button class="btn btn-outline btn-sm" data-add="availability">＋ Registro</button></div><div id="availability-list" class="record-list"></div></article>
     </section>
 
     <section class="view" id="evidence">
       <div class="section-heading"><div><div class="eyebrow">EVIDENCE VAULT</div><h2>Repositorio de evidencias</h2><p>Capturas, logs, archivos de configuración y resultados. Cada evidencia debe tener título, descripción y vínculo a tarea o control.</p></div><label class="btn btn-primary file-label" for="evidence-upload">＋ Adjuntar evidencia</label><input id="evidence-upload" type="file" accept="image/*,.txt,.log,.conf,.cfg,.json,.pdf,.csv" multiple hidden></div>
       <div class="notice notice-warning"><b>Protección de secretos:</b> no subas llaves privadas, secretos MFA, códigos QR, códigos de emergencia ni contraseñas. Revisa las capturas y oculta IP públicas cuando corresponda.</div>
-      <div class="filter-row"><input id="evidence-search" class="search-input" placeholder="Buscar evidencia…"><select id="evidence-type-filter"><option value="">Todos los tipos</option><option>Captura</option><option>Log</option><option>Configuración</option><option>Documento</option><option>Otro</option></select></div>
+      <div class="filter-row"><input id="evidence-search" aria-label="Buscar evidencia" class="search-input" placeholder="Buscar evidencia…"><select id="evidence-type-filter" aria-label="Tipo de evidencia"><option value="">Todos los tipos</option><option>Captura</option><option>Log</option><option>Configuración</option><option>Documento</option><option>Otro</option></select></div>
       <div id="evidence-grid" class="evidence-grid"></div>
     </section>
 
@@ -193,20 +200,20 @@
       <div class="section-heading"><div><div class="eyebrow">06 · VALIDATION & TESTING</div><h2>Validación técnica P1–P8</h2><p>Registra objetivo, comando, esperado, obtenido, captura y control NIST asociado. Puedes agregar pruebas extra.</p></div><button class="btn btn-primary" data-add="tests">＋ Prueba adicional</button></div>
       <div class="metric-grid compact-metrics"><article class="metric-card"><small>APROBADAS</small><strong id="test-pass-count">0</strong></article><article class="metric-card"><small>FALLIDAS</small><strong id="test-fail-count">0</strong></article><article class="metric-card"><small>PENDIENTES</small><strong id="test-pending-count">8</strong></article><article class="metric-card"><small>TOTAL</small><strong id="test-total-count">8</strong></article></div>
       <div class="notice notice-info">Las pruebas fallidas se documentan como hallazgos con corrección, responsable y nueva verificación.</div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Pruebas obligatorias</h3><p>Los comandos propuestos deben ajustarse a las IP, interfaces y herramientas reales.</p></div><span class="tag">P1–P8</span></div><div id="tests-table" class="table-wrap"></div></article>
-      <article class="surface-card"><div class="card-heading"><div><h3>Hallazgos técnicos</h3><p>Clasifica fallas, desviaciones, comportamiento esperado y riesgos; vincula RF/RNF y NIST.</p></div><button class="btn btn-outline btn-sm" data-add="findings">＋ Hallazgo</button></div><div id="findings-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Pruebas obligatorias</h3><p>Los comandos propuestos deben ajustarse a las IP, interfaces y herramientas reales.</p></div><span class="tag">P1–P8</span></div><label class="filter-field">Buscar prueba<input type="search" id="test-search"></label><div role="region" tabindex="0" aria-label="Tabla desplazable" id="tests-table" class="table-wrap"></div></article>
+      <article class="surface-card"><div class="card-heading"><div><h3>Hallazgos técnicos</h3><p>Clasifica fallas, desviaciones, comportamiento esperado y riesgos; vincula RF/RNF y NIST.</p></div><button class="btn btn-outline btn-sm" data-add="findings">＋ Hallazgo</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="findings-table" class="table-wrap"></div></article>
     </section>
 
     <section class="view" id="governance">
       <div class="section-heading"><div><div class="eyebrow">07 · RISK & GOVERNANCE</div><h2>Evaluación CIA, riesgos y Gobierno TI</h2><p>Evalúa confidencialidad, integridad y disponibilidad; registra impacto, riesgo residual y mejora.</p></div><button class="btn btn-primary" data-add="risks">＋ Riesgo residual</button></div>
       <article class="surface-card"><form id="cia-form" class="form-grid"><label class="span-2">Confidencialidad<textarea name="confidentiality" rows="3" placeholder="Controles que protegen datos frente a accesos no autorizados e impacto operativo"></textarea></label><label class="span-2">Integridad<textarea name="integrity" rows="3" placeholder="Controles que previenen o detectan modificaciones no autorizadas"></textarea></label><label class="span-2">Disponibilidad<textarea name="availability" rows="3" placeholder="Controles que protegen continuidad, respaldo, recuperación y disponibilidad"></textarea></label><div class="form-actions span-2"><button class="btn btn-primary" type="submit">Guardar análisis CIA</button></div></form></article>
-      <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Riesgos residuales</h3><p>Impacto, probabilidad, tratamiento y propietario.</p></div></div><div id="risks-table" class="table-wrap"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Gobierno TI</h3><p>Identidad, acceso, monitoreo, continuidad y respaldo.</p></div><button class="btn btn-outline btn-sm" data-add="governance">＋ Control TI</button></div><div id="governance-list" class="record-list"></div></article></div>
-      <article class="surface-card"><div class="card-heading"><div><h3>Acciones de mejora</h3><p>Cada riesgo debe tener acción, responsable, plazo y control NIST relacionado.</p></div><button class="btn btn-outline btn-sm" data-add="improvements">＋ Mejora</button></div><div id="improvements-table" class="table-wrap"></div></article>
+      <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Riesgos residuales</h3><p>Impacto, probabilidad, tratamiento y propietario.</p></div></div><label class="filter-field">Buscar riesgo<input type="search" id="risk-search"></label><div role="region" tabindex="0" aria-label="Tabla desplazable" id="risks-table" class="table-wrap"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Gobierno TI</h3><p>Identidad, acceso, monitoreo, continuidad y respaldo.</p></div><button class="btn btn-outline btn-sm" data-add="governance">＋ Control TI</button></div><div id="governance-list" class="record-list"></div></article></div>
+      <article class="surface-card"><div class="card-heading"><div><h3>Acciones de mejora</h3><p>Cada riesgo debe tener acción, responsable, plazo y control NIST relacionado.</p></div><button class="btn btn-outline btn-sm" data-add="improvements">＋ Mejora</button></div><div role="region" tabindex="0" aria-label="Tabla desplazable" id="improvements-table" class="table-wrap"></div></article>
     </section>
 
     <section class="view" id="report">
       <div class="section-heading"><div><div class="eyebrow">DOCUMENT STUDIO · PDF ENGINE</div><h2>Informe técnico integral</h2><p>Genera el PDF desde los datos registrados y las evidencias disponibles.</p></div><span class="tag tag-green">Documento dinámico</span></div>
-      <div class="report-hero surface-card"><div class="report-cover-icon">▤</div><div><div class="eyebrow">GENERADOR AUTOMÁTICO</div><h3>SGISI-08 · Informe técnico del proyecto integrador</h3><p>Portada + planificación + problemática + alternativas cloud + NIST + implementación + validación + evaluación final.</p><div class="report-actions"><button class="btn btn-primary" id="generate-pdf">↓ Generar PDF completo</button></div></div></div>
+      <div class="report-hero surface-card"><div class="report-cover-icon">▤</div><div><div class="eyebrow">GENERADOR AUTOMÁTICO</div><h3>SGISI-08 · Informe técnico del proyecto integrador</h3><p>Portada + planificación + problemática + alternativas cloud + NIST + implementación + validación + evaluación final.</p><p id="report-identification"></p><p id="report-status" role="status"></p><div class="report-actions"><button class="btn btn-primary" id="generate-pdf">↓ Generar PDF completo</button><button id="preview-pdf" type="button" class="btn btn-outline">Vista previa</button></div></div></div>
       <div class="content-split"><article class="surface-card"><div class="card-heading"><div><h3>Control de integridad del informe</h3><p>Revisa los datos necesarios para completar el informe.</p></div><button class="btn btn-outline btn-sm" data-action="validate-report">↻ Validar ahora</button></div><div id="report-checklist" class="report-checklist"></div></article><article class="surface-card"><div class="card-heading"><div><h3>Secciones del informe</h3><p>Contenido técnico organizado.</p></div><span class="tag">0–7</span></div><ol class="section-outline"><li><b>0 · Portada</b><small>Estudiante, NN, fecha, URLs</small></li><li><b>1 · Planificación y gestión</b><small>Hitos, tareas, roles, cronograma, avance</small></li><li><b>2 · Problemática y requerimientos</b><small>Contexto, actores, RF/RNF, dependencias</small></li><li><b>3 · Alternativas cloud</b><small>Tabla comparativa y selección</small></li><li><b>4 · Controles NIST</b><small>Justificación e integración por capas</small></li><li><b>5 · Implementación</b><small>Topología, SG, hardening, disponibilidad, evidencias</small></li><li><b>6 · Validación</b><small>Pruebas, hallazgos y contraste NIST</small></li><li><b>7 · Evaluación final</b><small>CIA, riesgos, Gobierno TI y mejoras</small></li></ol></article></div>
     </section>
 
@@ -214,7 +221,13 @@
   </main>
 </div>
 
-<dialog id="record-dialog" class="record-dialog"><form id="record-form" method="dialog"><div class="modal-heading"><div><div class="eyebrow" id="modal-eyebrow">REGISTRO</div><h3 id="modal-title">Nuevo registro</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="Cerrar">×</button></div><div id="modal-fields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-quiet" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Guardar registro</button></div></form></dialog>
+<dialog id="evidence-dialog" class="record-dialog evidence-dialog" aria-labelledby="evidence-dialog-title">
+  <form method="dialog">
+    <div class="modal-heading"><h3 id="evidence-dialog-title"></h3><button class="icon-btn" aria-label="Cerrar vista de evidencia" autofocus>×</button></div>
+    <img id="evidence-full-image" alt="">
+  </form>
+</dialog>
+<dialog id="record-dialog" class="record-dialog" aria-labelledby="modal-title"><form id="record-form" method="dialog"><div class="modal-heading"><div><div class="eyebrow" id="modal-eyebrow">REGISTRO</div><h3 id="modal-title">Nuevo registro</h3></div><button type="button" class="icon-btn" data-close-modal aria-label="Cerrar">×</button></div><div id="modal-fields" class="form-grid"></div><p id="record-error" role="alert" hidden></p><div class="modal-actions"><button type="button" class="btn btn-quiet" data-close-modal>Cancelar</button><button type="submit" class="btn btn-primary">Guardar registro</button></div></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

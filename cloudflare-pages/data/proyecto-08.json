@@ -128,7 +128,7 @@
             {
                 "id": "T-07",
                 "title": "Aplicar hardening en WEB-08 y BD-08",
-                "description": "Usuarios, grupos, sudoers, SSH, MFA, auditd y volúmenes LUK2 configurados y comprobados.",
+                "description": "Usuarios, grupos, sudoers, SSH, MFA, auditd y volúmenes LUKS2 configurados y comprobados.",
                 "role": "Desarrollo",
                 "owner": "Carlos Cortez",
                 "startDate": "2026-12-09",
@@ -318,9 +318,9 @@
                 "type": "No funcional · Rendimiento",
                 "description": "La aplicación debe responder de forma adecuada a operaciones habituales de registro y consulta.",
                 "priority": "Media",
-                "acceptance": "Pruebas funcionales documentadas y tiempos observados registrados.",
-                "control": "SA-9 (validar aplicabilidad)",
-                "status": "Completado"
+                "acceptance": "Medir y documentar los tiempos de registro y consulta de la aplicación PHP en AWS bajo condiciones definidas. P1 acredita funcionalidad HTTP. Las mediciones locales del dashboard corresponden a otro sistema.",
+                "control": "Sin relación directa con un control NIST",
+                "status": "Pendiente de evidencia"
             },
             {
                 "id": "RF-04",
@@ -2481,9 +2481,9 @@
                 "level": "Alto",
                 "cia": "Disponibilidad / integridad",
                 "owner": "Administración",
-                "treatment": "Definir política de retención y limpieza controlada.",
+                "treatment": "Definir política de retención y limpieza controlada. SI-12 se usa como referencia para la política de retención. Su aplicación queda pendiente.",
                 "status": "Abierto",
-                "control": "CP-9 / SI-12"
+                "control": "CP-9"
             },
             {
                 "id": "R-10",
@@ -2615,10 +2615,10 @@
             },
             {
                 "risk": "R-09",
-                "action": "Definir retención diaria/semanal y limpieza automática controlada.",
+                "action": "Definir retención diaria/semanal y limpieza automática controlada. Referencia de diseño: SI-12, gestión y retención de información.",
                 "owner": "Administración",
                 "dueDate": "",
-                "control": "CP-9 / SI-12",
+                "control": "CP-9",
                 "status": "Pendiente",
                 "evidence": "Pendiente"
             },

@@ -1,20 +1,51 @@
 'use strict';
-// PDF 1.4 compact writer: text selectable, paginated A4, tables and raster evidence.
+// PDF 1.4 compact writer: text selectable, paginated US Letter, tables and raster evidence.
 window.SGLocalPDF = (() => {
   const enc = new TextEncoder();
   const ascii = s => enc.encode(s);
-  const cp = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'→':62,'≤':60,'≥':62,'✓':43};
+  const cp = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'→':62,'≤':60,'≥':62,'✓':43};
   const clean = v => String(v ?? '').replace(/\s+/g,' ').trim() || 'Pendiente de registro';
   const date = v => v ? new Date(`${v}T00:00:00`).toLocaleDateString('es-CL') : 'Pendiente de registro';
+  const amount = provider => {
+    const raw=provider?.cost!==undefined&&provider.cost!==null&&String(provider.cost).trim()!==''?provider.cost:provider?.monthlyCost;
+    const value=Number.parseFloat(String(raw??'').replace(',','.'));
+    return Number.isFinite(value)?value:null;
+  };
+  const money = value => {
+    if(value===undefined||value===null||value==='')return 'Pendiente de registro';
+    const amount=Number.parseFloat(String(value).replace(',','.'));
+    return Number.isFinite(amount)?`${amount.toFixed(2).replace('.',',')} USD`:'Pendiente de registro';
+  };
+  const annualAmount = provider => amount(provider)===null?null:amount(provider)*12;
   const hex = s => '<' + Array.from(clean(s), c => (cp[c] ?? (c.charCodeAt(0) <= 255 ? c.charCodeAt(0) : 63)).toString(16).padStart(2,'0')).join('') + '>';
 
-  async function make(_html, state, getFiles) {
-    const W = 595, H = 842, L = 42, R = 553;
-    const pages = [];
+  async function make(state, getFiles) {
+    const W = 612, H = 792, L = 42.55, R = W-L;
+    const pages = [], contentsIndex = [];
     let page, y, section = 'Portada';
     const ctx = document.createElement('canvas').getContext('2d');
 
-    function text(s, x, yy, size=9.5, bold=false, color='0.12 0.20 0.27') {
+    const red='0.933 0 0', ink='0 0 0';
+    async function raster(src, type='image/jpeg'){
+      const image=new Image();
+      image.src=src;
+      await image.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=image.naturalWidth;
+      canvas.height=image.naturalHeight;
+      const context=canvas.getContext('2d',{alpha:false});
+      context.fillStyle='#fff';
+      context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,type,.97));
+      if(!blob)throw new Error('No se pudo preparar una imagen del informe.');
+      return {bytes:new Uint8Array(await blob.arrayBuffer()),width:canvas.width,height:canvas.height};
+    }
+    const branding=await Promise.all(['encabezado.png','franja.jpg','contraportada.png'].map(name=>raster('assets/img/inacap/'+name)));
+    function placeImage(name, x, bottom, width, height){
+      page.ops.push(`q ${width} 0 0 ${height} ${x} ${bottom} cm /${name} Do Q`);
+    }
+    function text(s, x, yy, size=9.5, bold=false, color='0 0 0') {
       page.ops.push(`${color} rg BT /${bold ? 'F2' : 'F1'} ${size} Tf 1 0 0 1 ${x} ${yy} Tm ${hex(s)} Tj ET`);
     }
     function rect(x, yy, w, h, color) { page.ops.push(`${color} rg ${x} ${yy} ${w} ${h} re f`); }
@@ -23,13 +54,30 @@ window.SGLocalPDF = (() => {
     }
     function newPage(nextSection) {
       if (nextSection) section = nextSection;
-      page = {ops:[], images:[]};
+      page = {ops:[], images:[], links:[]};
       pages.push(page);
-      y = 766;
-      rect(0,812,W,30,'0.06 0.18 0.27');
-      text('SGISI-08 / TI3062',L,823,9,true,'1 1 1');
-      text(section,L,790,8.5,true,'0.09 0.46 0.52');
-      rect(L,781,R-L,1.5,'0.12 0.65 0.70');
+      const headerHeight=W*branding[0].height/branding[0].width;
+      placeImage('Brand1',0,H-headerHeight,W,headerHeight);
+      placeImage('Brand2',0,0,W,W*branding[1].height/branding[1].width);
+      y=H-headerHeight-35;
+      if(section!=='0. Portada'&&section!=='Contraportada')text(section,L,y+18,8,true,red);
+    }
+    function startSection(label,title,reserve=150){
+      if(y-reserve<58)newPage(label);
+      else section=label;
+      contentsIndex.push({title,number:pages.length});
+      heading(title);
+    }
+    function webLink(value){
+      try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:'';}
+      catch{return '';}
+    }
+    function linkLine(value,x,baseline,size,url){
+      text(value,x,baseline,size,false,url?'0.06 0.29 0.58':ink);
+      if(!url)return;
+      ctx.font=`${size}px Arial`;
+      const end=Math.min(R,x+ctx.measureText(value).width);
+      page.links.push({rect:[x,baseline-3,end,baseline+size],url});
     }
     function wrap(s, width, size=9, bold=false) {
       ctx.font = `${bold ? 'bold ' : ''}${size}px Arial`;
@@ -57,58 +105,38 @@ window.SGLocalPDF = (() => {
       return lines.length ? lines : ['—'];
     }
     function ensure(height) { if (y - height < 58) newPage(); }
-    function heading(label, size=15) {
-      ensure(size + 22);
-      text(label,L,y,size,true,'0.07 0.37 0.44');
-      y -= size + 8;
-      line(L,y,R,y,'0.12 0.65 0.70');
-      y -= 10;
+    function heading(label, size=18) {
+      const lines=wrap(label,R-L,size,true);
+      ensure(lines.length*(size+4)+40);
+      for(const lineText of lines){text(lineText,L,y,size,true,red);y-=size+4;}
+      line(L,y+4,R,y+4,red);
+      y-=16;
     }
     function subheading(label) {
-      ensure(28);
-      text(label,L,y,10.5,true,'0.09 0.29 0.40');
-      y -= 16;
+      ensure(62);
+      text(label,L,y,14,true,red);
+      y-=21;
     }
-    function paragraph(label, size=9.2) {
-      const lines = wrap(label,R-L,size);
-      ensure(lines.length*(size+3)+6);
-      for (const ln of lines) { text(ln,L,y,size,false,'0.12 0.20 0.27'); y -= size + 3.2; }
-      y -= 5;
+    function paragraph(label, size=11, url=null) {
+      for (const ln of wrap(label,R-L,size)) {
+        ensure(size+5);
+        linkLine(ln,L,y,size,url);
+        y-=size+3.2;
+      }
+      y-=6;
     }
     function threeBlocks(items) {
-      const gap = 8, bw = (R-L-gap*2)/3;
-      const content=items.map(item=>[
-        ...wrap(item.label,bw-20,8,true).map(value=>({value,bold:true})),
-        ...wrap(item.value,bw-20,8.2).map(value=>({value,bold:false}))
-      ]);
-      const maxLines=Math.max(...content.map(lines=>lines.length));
-      let offset=0;
-      while(offset<maxLines){
-        let lineCapacity=Math.floor((y-58-24)/10);
-        if(lineCapacity<1){newPage();lineCapacity=Math.floor((y-58-24)/10);}
-        const count=Math.min(maxLines-offset,lineCapacity);
-        const height=20+count*10;
-        ensure(height+8);
-        if(y-height<58){newPage();continue;}
-        items.forEach((item,i)=>{
-          const x=L+i*(bw+gap);
-          rect(x,y-height,bw,height,'0.96 0.98 0.99');
-          rect(x,y-height,3,height,i===0?'0.12 0.65 0.70':i===1?'0.39 0.49 0.62':'0.61 0.67 0.75');
-          content[i].slice(offset,offset+count).forEach((line,index)=>{
-            text(line.value,x+10,y-14-index*10,line.bold?8:8.2,line.bold,line.bold?'0.09 0.29 0.40':'0.12 0.20 0.27');
-          });
-        });
-        y-=height+8;
-        offset+=count;
-        if(offset<maxLines)newPage();
+      for(const item of items){
+        subheading(item.label);
+        paragraph(item.value);
       }
     }
     function progress(percent) {
       ensure(38);
       text(`Avance registrado: ${percent}%`,L,y,9,true,'0.09 0.29 0.40');
       y-=10;
-      rect(L,y,511,8,'0.89 0.92 0.94');
-      rect(L,y,511*percent/100,8,'0.12 0.65 0.70');
+      rect(L,y,R-L,8,'0.89 0.92 0.94');
+      rect(L,y,(R-L)*percent/100,8,'0.933 0 0');
       y-=20;
     }
     function schedule(planning) {
@@ -120,42 +148,77 @@ window.SGLocalPDF = (() => {
       const min=Math.min(...dated), max=Math.max(...dated);
       const span=Math.max(max-min,86400000);
       function scheduleHeading(){
-        ensure(24);
-        text('Cronograma registrado',L,y,9,true,'0.09 0.29 0.40');
-        y-=12;
+        ensure(64);
+        text('Cronograma registrado',L,y,12,true,red);
+        y-=16;
+        text('Rojo: completada  ·  Azul: otros estados',L,y,10);
+        y-=15;
+        const startLabel=date(new Date(min).toISOString().slice(0,10));
+        const endLabel=date(new Date(max).toISOString().slice(0,10));
+        text(`${startLabel} a ${endLabel}`,L+46,y,9,true);
+        text('Inicio / término',R-127,y,9,true);
+        y-=16;
       }
       scheduleHeading();
       tasks.forEach(x=>{
         const start=parse(x.startDate)||parse(x.endDate), end=parse(x.endDate)||parse(x.startDate);
         if(!start) return;
         const pageBefore=pages.length;
-        ensure(16);
+        ensure(24);
         if(pages.length!==pageBefore)scheduleHeading();
-        const left=70+((start-min)/span)*420;
-        const width=Math.max(8,((end-start)/span)*420+8);
-        text(clean(x.id),L,y,7,true,'0.12 0.20 0.27');
-        rect(left,y-2,width,6,x.status==='Completada'?'0.12 0.65 0.70':'0.39 0.49 0.62');
-        text(`${date(x.startDate)} → ${date(x.endDate)}`,L+475,y-3,6,false,'0.34 0.44 0.51');
-        y-=14;
+        const left=L+46+((start-min)/span)*(R-L-192);
+        const width=Math.max(8,((end-start)/span)*(R-L-192)+6);
+        text(clean(x.id),L,y,7,true,'0 0 0');
+        rect(left,y-2,width,6,x.status==='Completada'?'0.933 0 0':'0.39 0.49 0.62');
+        text(`${date(x.startDate)} → ${date(x.endDate)}`,R-127,y-3,9,false,'0.34 0.44 0.51');
+        y-=20;
       });
       y-=8;
     }
     function table(headers, rows, widths, options={}) {
+      if(headers.length>=6&&rows.length){
+        for(const row of rows){
+          const titleLines=wrap([row[0],row[1]].filter(Boolean).join(' · '),R-L,11,true);
+          const fields=headers.slice(2).flatMap((label,index)=>{
+            const value=clean(row[index+2]);
+            const url=webLink(value.match(/https?:\/\/[^\s]+/)?.[0]);
+            return wrap(`${label}: ${value}`,R-L,11).map(line=>({line,url}));
+          });
+          const height=titleLines.length*15+fields.length*14+24;
+          const sectionLabel=row===rows[0]?options.heading:null;
+          ensure((height<=470?height:78)+(sectionLabel?30:0));
+          if(sectionLabel)subheading(sectionLabel);
+          line(L,y+11,R,y+11,'0.82 0.82 0.82');
+          for(const titleLine of titleLines){
+            ensure(18);
+            text(titleLine,L,y,11,true,red);
+            y-=15;
+          }
+          for(const field of fields){
+            ensure(17);
+            linkLine(field.line,L,y,11,field.url);
+            y-=14;
+          }
+          y-=8;
+        }
+        return;
+      }
       if (!rows.length) rows=[Array(headers.length).fill('Sin registros ingresados.')];
       const available=R-L;
       const requested=widths.reduce((s,w)=>s+(Number(w)||0),0);
       if(requested!==available) widths=widths.map(w=>available*(Number(w)||0)/requested);
-      const font = options.font || 7.1;
+      const font = 10;
       const pad = options.pad || 4;
-      const headerFont=6.2, headerLeading=7.2;
+      const headerFont=10, headerLeading=12;
       const headerLines=headers.map((value,i)=>wrap(value,widths[i]-pad*2,headerFont,true));
       const headerHeight=Math.max(19,...headerLines.map(lines=>lines.length*headerLeading+6));
       let headerShown = false;
+      ensure(headerHeight+font*3+pad*2);
       function drawHeader() {
         ensure(headerHeight+4);
         let x=L;
         headers.forEach((h,i)=>{
-          rect(x,y-headerHeight,widths[i],headerHeight,'0.07 0.21 0.29');
+          rect(x,y-headerHeight,widths[i],headerHeight,'0.68 0.02 0.04');
           let hy=y-(headerHeight-headerLines[i].length*headerLeading)/2-headerFont;
           headerLines[i].forEach(ln=>{text(ln,x+pad,hy,headerFont,true,'1 1 1');hy-=headerLeading});
           x+=widths[i];
@@ -165,13 +228,14 @@ window.SGLocalPDF = (() => {
       }
       drawHeader();
       rows.forEach((row,rowIndex)=>{
-        const lines=row.map((v,i)=>wrap(clean(v),widths[i]-pad*2,font));
+        const lines=row.map((v,i)=>wrap(clean(v),widths[i]-pad*2,font,i===0));
         const maxLines=Math.max(...lines.map(value=>value.length),1);
         let offset=0;
         while(offset<maxLines){
           if(!headerShown)drawHeader();
           let lineCapacity=Math.floor((y-58-pad*2)/(font+2.4));
           if(lineCapacity<1){newPage();drawHeader();lineCapacity=Math.floor((y-58-pad*2)/(font+2.4));}
+          if(offset===0&&maxLines>lineCapacity&&maxLines<=36){newPage();drawHeader();lineCapacity=Math.floor((y-58-pad*2)/(font+2.4));}
           const count=Math.min(maxLines-offset,lineCapacity);
           const height=count*(font+2.4)+pad*2;
           const top=y;
@@ -180,7 +244,7 @@ window.SGLocalPDF = (() => {
             rect(x,y-height,w,height,options.alt && rowIndex%2===1?'0.96 0.98 0.99':'1 1 1');
             line(x,top,x,top-height,'0.80 0.85 0.88');
             let yy=top-pad-font;
-            lines[i].slice(offset,offset+count).forEach(ln=>{text(ln,x+pad,yy,font,i===0,'0.12 0.20 0.27');yy-=font+2.4});
+            lines[i].slice(offset,offset+count).forEach(ln=>{text(ln,x+pad,yy,font,i===0,'0 0 0');yy-=font+2.4});
             x+=w;
           });
           line(R,top,R,top-height,'0.80 0.85 0.88');
@@ -190,53 +254,52 @@ window.SGLocalPDF = (() => {
           if(offset<maxLines){newPage();drawHeader();}
         }
       });
-      y-=8;
+      y-=16;
     }
 
     // 0. Portada
     newPage('0. Portada');
-    rect(0,0,12,H,'0.12 0.65 0.70');
-    y=704;
-    text('GESTIÓN DE SEGURIDAD DE LA INFORMACIÓN · TI3062',60,y,9,true,'0.09 0.46 0.52');
-    y-=46;
-    text('INFORME TÉCNICO',60,y,27,true,'0.07 0.21 0.29');
-    y-=34;
-    text('DEL PROYECTO INTEGRADOR',60,y,24,true,'0.07 0.21 0.29');
-    y-=34;
-    text(clean(state.meta.name),60,y,13,true,'0.09 0.46 0.52');
-    y-=34;
-    rect(60,y,80,3,'0.12 0.65 0.70');
-    y-=55;
+    contentsIndex.push({title:'0. Portada',number:1});
+    const meta=state.meta;
+    y=H-222;
+    for(const [label,size] of [[meta.reportTitle,18],[meta.reportSubtitle,14]]){
+      for(const ln of wrap(label,R-L,size,true)){
+        ctx.font=`bold ${size}px Arial`;
+        text(ln,(W-ctx.measureText(ln).width)/2,y,size,true,red);
+        y-=size+7;
+      }
+    }
+    y-=9;
+    line(L,y,R,y,red);
+    y-=30;
     [
-      ['Estudiante',state.meta.student||'Pendiente de registro'],
-      ['Número de lista','08'],
-      ['Fecha de generación',new Date().toLocaleDateString('es-CL')],
-      ['URL del sistema',state.meta.systemUrl||'Pendiente de registro'],
-      ['URL del repositorio',state.meta.repositoryUrl||'Pendiente de registro']
-    ].forEach(([k,v])=>{
-      text(k,60,y,8.5,true,'0.09 0.29 0.40');
-      text(clean(v),170,y,9.5,false,'0.12 0.20 0.27');
-      y-=24;
-    });
-    y=70;
-    text('SGISI-08 · Documento generado dinámicamente',60,y,8,false,'0.34 0.44 0.51');
+      ['Nombre',meta.student],['Carrera',meta.career],['Asignatura',meta.course],
+      ['Profesor',meta.instructor],['Fecha',new Date().toLocaleDateString('es-CL')],
+      ['Número de lista',meta.listNumber],['Evaluación',meta.assessment],
+      ['Institución y sede',[meta.institution,meta.campus].filter(Boolean).join(' · ')],
+      ['Modalidad',meta.modality],['Entrega registrada',date(meta.dueDate)],
+      ['URL del sistema',meta.systemUrl],['URL del repositorio',meta.repositoryUrl]
+    ].forEach(([label,value])=>paragraph(`${label.toUpperCase()}: ${clean(value)}`,11,label.startsWith('URL')?webLink(value):null));
+    if(meta.summary)paragraph(meta.summary);
+
+    newPage('Índice');
+    heading('Índice');
+    const indexPage=page, indexTop=y;
 
     // 1. Planificación
     newPage('1. Planificación y gestión');
-    heading('1. Planificación y gestión');
+    startSection('1. Planificación y gestión','1. Planificación y gestión');
     const tasks=state.planning?.tasks||[], milestones=state.planning?.milestones||[];
     const done=tasks.filter(x=>x.status==='Completada').length;
     progress(tasks.length ? Math.round(done/tasks.length*100) : 0);
     subheading('Hitos');
-    table(['Hito','Entregable','Fecha','Estado'],milestones.map(x=>[x.title,x.deliverable,date(x.dueDate),x.status||'Pendiente']),[112,185,65,79],{font:7.1,alt:true});
+    table(['Hito','Entregable','Fecha','Estado'],milestones.map(x=>[x.title,x.deliverable,date(x.dueDate),`${x.status||'Pendiente'} · ${tasks.filter(t=>t.milestone===x.id&&t.status==='Completada').length}/${tasks.filter(t=>t.milestone===x.id).length} tareas`]),[112,185,65,105],{font:7.1,alt:true});
     subheading('Plan de trabajo');
-    table(['ID','Tarea','Rol','Responsable','Inicio','Término','Dependencia','Estado'],tasks.map(x=>[x.id,x.title,x.role,x.owner||'Pendiente de asignación',date(x.startDate),date(x.endDate),x.dependency||'Pendiente de registro',x.status||'Pendiente']),[36,130,61,71,50,50,55,48],{font:6.25,alt:true});
-    subheading('Cronograma registrado');
+    table(['ID','Tarea','Rol','Responsable','Inicio','Término','Dependencia','Estado'],tasks.map(x=>[x.id,[x.title,x.description].filter(Boolean).join(' — '),x.role,x.owner||'Pendiente de asignación',date(x.startDate),date(x.endDate),x.dependency||'Pendiente de registro',x.status||'Pendiente']),[36,130,61,71,50,50,55,48],{font:6.25,alt:true});
     schedule(state.planning);
 
     // 2. Problemática
-    newPage('2. Problemática y requerimientos');
-    heading('2. Problemática, características clave y requerimientos');
+    startSection('2. Problemática y requerimientos','2. Problemática, características clave y requerimientos');
     subheading('Contexto operativo');
     paragraph(state.problem.context||'Pendiente de registro');
     paragraph('Procesos afectados: '+(state.problem.processes||'Pendiente de registro'));
@@ -254,71 +317,100 @@ window.SGLocalPDF = (() => {
     ],[70,145,296],{font:6.8,alt:true});
 
     // 3. Cloud
-    newPage('3. Alternativas cloud');
-    heading('3. Alternativas cloud y selección');
+    startSection('3. Alternativas cloud','3. Alternativas cloud y selección');
     table(['Proveedor','Servicios','Seguridad','Disponibilidad','Costo','Fuente / fecha','Beneficios','Limitaciones','Riesgos'],(state.cloud?.alternatives||[]).map(x=>[
       x.provider,x.services,x.security,x.availability,x.cost?`${x.cost} ${x.currency||''}`:'Pendiente de cotización',
       `${date(x.quoteDate)} · ${x.sourceUrl||'Pendiente de fuente'}`,x.benefits||'Pendiente de registro',x.limitations||'Pendiente de registro',x.risks||'Pendiente de registro'
     ]),[45,75,68,61,54,75,49,42,42],{font:5.55,alt:true});
     subheading('Costos mensuales consolidados');
-    const costProviders=new Map((state.cloud?.alternatives||[]).map(x=>[x.id,x]));
-    const awsCost=costProviders.get('CLOUD-AWS')||{},azureCost=costProviders.get('CLOUD-AZURE')||{},gcpCost=costProviders.get('CLOUD-GCP')||{};
-    const usd=x=>`${Number(x||0).toFixed(2).replace('.',',')} USD`;
+    const alternatives=state.cloud?.alternatives||[];
+    const provider=(id,name)=>alternatives.find(item=>item.id===id)||alternatives.find(item=>item.provider===name)||{};
+    const awsCost=provider('CLOUD-AWS','AWS'),azureCost=provider('CLOUD-AZURE','Microsoft Azure'),gcpCost=provider('CLOUD-GCP','Google Cloud Platform');
     table(['Concepto','AWS','Microsoft Azure','Google Cloud'],[
-      ['Cotización base',usd(awsCost.baseCost),usd(azureCost.baseCost),usd(gcpCost.baseCost)],
-      ['IPv4 pública adicional',usd(awsCost.publicIpv4Cost),`${usd(azureCost.publicIpv4Cost)} provisional`,`${usd(gcpCost.publicIpv4Cost)} estimado`],
-      ['Snapshots adicionales',usd(awsCost.snapshotCost),'Incluidos en cotización base',`${usd(gcpCost.snapshotCost)} estimado`],
-      ['Total mensual',`${usd(awsCost.monthlyCost||awsCost.cost)}`,`${usd(azureCost.monthlyCost||azureCost.cost)} provisional`,`${usd(gcpCost.monthlyCost||gcpCost.cost)} estimado`],
-      ['Total anual',usd(awsCost.annualCost||(Number(awsCost.monthlyCost||awsCost.cost||0)*12)),usd(azureCost.annualCost||(Number(azureCost.monthlyCost||azureCost.cost||0)*12)),usd(gcpCost.annualCost||(Number(gcpCost.monthlyCost||gcpCost.cost||0)*12))]
+      ['Cotización base',money(awsCost.baseCost),money(azureCost.baseCost),money(gcpCost.baseCost)],
+      ['IPv4 pública adicional',money(awsCost.publicIpv4Cost),money(azureCost.publicIpv4Cost),money(gcpCost.publicIpv4Cost)],
+      ['Snapshots adicionales',money(awsCost.snapshotCost),'Incluidos en la base',money(gcpCost.snapshotCost)],
+      ['Total mensual',money(amount(awsCost)),money(amount(azureCost)),money(amount(gcpCost))],
+      ['Total anual',money(annualAmount(awsCost)),money(annualAmount(azureCost)),money(annualAmount(gcpCost))]
     ],[105,137,137,137],{font:6.5,alt:true});
+    subheading('Desglose de la base de Azure');
+    const azureParts=azureCost.components||{};
+    table(['Máquinas virtuales','Discos','Snapshots incluidos','Cotización base'],[
+      [money(azureParts.virtualMachines),money(azureParts.disks),money(azureParts.snapshots),money(azureCost.baseCost)]
+    ],[130,109,140,132]);
+    paragraph('Azure: IPv4 adicional provisional. La base ya incluye snapshots.');
     subheading('Configuración de infraestructura');
+    const config=(item,key,suffix='')=>item?.[key]===undefined||item?.[key]===null||item?.[key]===''?'Pendiente de registro':`${item[key]}${suffix}`;
     table(['Característica','AWS','Microsoft Azure','Google Cloud'],[
-      ['Instancias','2 t3.micro','2 B1ms','2 e2-micro'],
-      ['RAM por instancia','1 GiB','2 GiB','1 GiB'],
-      ['Almacenamiento por instancia','25 GiB','32 GiB','25 GiB'],
-      ['Almacenamiento total','50 GiB','64 GiB','50 GiB'],
-      ['Sistema operativo','Ubuntu/Linux','Ubuntu/Linux','Ubuntu/Linux'],
-      ['Horas mensuales','730','730','730'],
-      ['Región','us-east-1','East US','us-east4']
+      ['Tipo de instancia',config(awsCost,'instanceType'),config(azureCost,'instanceType'),config(gcpCost,'instanceType')],
+      ['RAM por instancia',config(awsCost,'memoryGiB',' GiB'),config(azureCost,'memoryGiB',' GiB'),config(gcpCost,'memoryGiB',' GiB')],
+      ['Sistema operativo',config(awsCost,'os'),config(azureCost,'os'),config(gcpCost,'os')],
+      ['Almacenamiento por instancia',config(awsCost,'diskGiBPerInstance',' GiB'),config(azureCost,'diskGiBPerInstance',' GiB'),config(gcpCost,'diskGiBPerInstance',' GiB')],
+      ['Almacenamiento total',config(awsCost,'diskTotalGiB',' GiB'),config(azureCost,'diskTotalGiB',' GiB'),config(gcpCost,'diskTotalGiB',' GiB')],
+      ['Horas mensuales por instancia',config(awsCost,'hoursPerMonth'),config(azureCost,'hoursPerMonth'),config(gcpCost,'hoursPerMonth')],
+      ['Región',config(awsCost,'region'),config(azureCost,'region'),config(gcpCost,'region')],
+      ['Disco / detalle',config(awsCost,'diskType'),config(azureCost,'diskType'),config(gcpCost,'diskType')]
     ],[105,137,137,137],{font:6.5,alt:true});
-    paragraph('Las cifras son estimaciones realizadas el 10-12-2026 y no constituyen facturas reales ni precios consultados automáticamente. No incluyen impuestos ni cargos adicionales por tráfico.');
+    paragraph('La comparación refleja las cotizaciones y configuraciones actualmente registradas para cada alternativa.');
+    subheading('Comparación mensual');
+    const comparable=alternatives.filter(item=>amount(item)!==null);
+    const maximum=Math.max(1,...comparable.map(amount));
+    for(const item of comparable){
+      ensure(35);
+      text(`${item.provider} · ${money(amount(item))}`,L,y,10,true,ink);
+      y-=12;
+      rect(L,y,(R-L)*amount(item)/maximum,6,red);
+      y-=15;
+    }
     subheading('Selección');
     paragraph(`Proveedor seleccionado: ${state.cloud.selectedProvider||'Pendiente de registro'}.`);
     paragraph(`Justificación: ${state.cloud.justification||'Pendiente de justificación técnica y verificable.'}`);
 
-    // 4. NIST, merge visual and editable catalog
-    newPage('4. Controles NIST');
-    heading('4. Controles NIST SP 800-53 Rev. 5');
-    const mapping = window.SGNistMapping || [];
-    const mapped = new Map(mapping.map(x=>[x.code,x]));
-    const nistRows = (state.controls||[]).map(x=>{
-      const detail=mapped.get(x.code);
-      const app=x.application || detail?.implementacion || 'Pendiente de detalle técnico.';
-      const evidence=x.evidence || detail?.evidence || 'Pendiente de evidencia';
-      const technical=x.justification || detail?.implementacion || `En SGISI-08 se aplica a ${app}.`;
-      return [x.code,x.title,x.risk||'Pendiente de registro',app,x.requirement||'Pendiente de registro',x.layer||'Pendiente de clasificación',technical,x.status||'Por validar',evidence];
-    });
+    // 4. NIST
+    startSection('4. Controles NIST','4. Controles NIST SP 800-53 Rev. 5');
+    paragraph(`${state.controls.length} controles · ${state.controls.filter(x=>x.status==='Implementado').length} implementados · ${state.controls.filter(x=>x.status==='Parcial').length} parciales`);
+    const layers=[...new Set(state.controls.map(item=>item.layer||'Pendiente de clasificación'))];
+    const statuses=[...new Set(state.controls.map(item=>item.status||'Sin estado'))];
+    subheading('Resumen por capa y estado');
+    for(const layer of layers){
+      const controls=state.controls.filter(item=>(item.layer||'Pendiente de clasificación')===layer);
+      const counts=statuses.map(status=>[status,controls.filter(item=>(item.status||'Sin estado')===status).length]).filter(([,count])=>count);
+      const summary=`${layer} · ${counts.map(([status,count])=>`${status}: ${count}`).join(' · ')}`;
+      ensure(wrap(summary,R-L,10).length*14+18);
+      paragraph(summary,10);
+      let left=L;
+      for(const [status,count] of counts){
+        const width=(R-L)*count/Math.max(1,...layers.map(name=>state.controls.filter(item=>(item.layer||'Pendiente de clasificación')===name).length));
+        rect(left,y,width,6,status==='Implementado'?'0.09 0.42 0.38':status==='Parcial'?'0.80 0.43 0.07':'0.36 0.39 0.52');
+        left+=width;
+      }
+      y-=17;
+    }
+    const nistRows = (state.controls||[]).map(x=>[
+      x.code,x.title,x.risk,x.application,x.requirement,x.layer||'Pendiente de clasificación',
+      x.justification,x.status,x.evidence
+    ]);
     [...new Set(nistRows.map(row=>row[5]))].forEach(name=>{
       const rows=nistRows.filter(row=>row[5]===name);
       if (!rows.length) return;
-      subheading(name);
-      table(['Código','Nombre','Riesgo','Aplicación real','RF/RNF','Justificación','Estado','Evidencia'],rows.map(r=>[r[0],r[1],r[2],r[3],r[4],r[6],r[7],r[8]]),[40,66,67,101,55,85,55,42],{font:5.55,alt:true});
+      table(['Código','Nombre','Riesgo','Aplicación real','RF/RNF','Justificación','Estado','Evidencia'],rows.map(r=>[r[0],r[1],r[2],r[3],r[4],r[6],r[7],r[8]]),[40,66,67,101,55,85,55,42],{alt:true,heading:name});
     });
 
     // 5. Implementación
-    newPage('5. Implementación');
-    heading('5. Implementación');
+    startSection('5. Implementación','5. Implementación',580);
     subheading('Topología AWS');
     const a=state.implementation?.architecture||{};
-    threeBlocks([
-      {label:'Internet / acceso',value:`Internet → Elastic IP → IGW${a.internetGateway?' · '+a.internetGateway:''}`},
-      {label:'Capa pública',value:`${a.publicSubnet||'10.8.1.0/24'} · ${a.webHostname||'web-08'} · ${a.webIp||'10.8.1.10'} · Apache/PHP`},
-      {label:'Capa privada',value:`${a.privateSubnet||'10.8.2.0/24'} · ${a.dbHostname||'bd-08'} · ${a.dbIp||'10.8.2.10'} · MariaDB 3306`}
-    ]);
-    paragraph(`VPC ${a.vpc||'VPC-08'} · ${a.vpcCidr||'10.8.0.0/16'} · Región ${a.region||'Pendiente de registro'} · AZ ${a.az||'Pendiente de registro'}.`);
+    const diagram=await raster('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.SGTopology.svg(state)));
+    const diagramWidth=470;
+    const diagramHeight=diagramWidth*diagram.height/diagram.width;
+    ensure(diagramHeight+20);
+    page.images.push(diagram);
+    placeImage('Im1',(W-diagramWidth)/2,y-diagramHeight,diagramWidth,diagramHeight);
+    y-=diagramHeight+18;
+    paragraph(`VPC ${a.vpc||'Pendiente de registro'} · ${a.vpcCidr||'Pendiente de registro'} · Región ${a.region||'Pendiente de registro'} · AZ ${a.az||'Pendiente de registro'}.`);
     paragraph(`Justificación de disponibilidad: ${a.azJustification||'No registrada. Se requiere justificar en el registro de arquitectura.'}`);
-    paragraph(`Tabla pública ${a.publicRouteTable||'rt-publica-08'}: ruta por defecto hacia IGW-08. Tabla privada ${a.privateRouteTable||'rt-privada-08'}: únicamente ruta local. DNS de VPC: ${a.dnsVpcEnabled?'habilitado':'pendiente de verificar'}.`);
-    paragraph(`BD-08 sin IP pública. Elastic IP conocida: ${a.elasticIpKnown||'No registrada'} (${a.elasticIpStatus||'pendiente de confirmar'}). ${a.privateNoInternet?'La subred privada se registra sin salida permanente a Internet.':'El aislamiento de salida de la subred privada permanece por verificar.'}`);
+    paragraph(`Tabla pública ${a.publicRouteTable||'Pendiente de registro'}: ruta por defecto hacia Internet Gateway. Tabla privada ${a.privateRouteTable||'Pendiente de registro'}: ${a.privateNoInternet?'sin salida a Internet':'pendiente de verificar'}. DNS de VPC: ${a.dnsVpcEnabled?'habilitado':'pendiente de verificar'}.`);
+    paragraph(`Elastic IP conocida: ${a.elasticIpKnown||'Pendiente de registro'} (${a.elasticIpStatus||'pendiente de confirmar'}). ${a.privateNoInternet?'La subred privada se registra sin salida permanente a Internet.':'El aislamiento de salida de la subred privada permanece por verificar.'}`);
     subheading('Componentes y control de acceso');
     table(['Componente','Tipo','Capa','Rol protector','Control de acceso','RF/RNF','NIST','Estado','Evidencia'],(state.implementation?.components||[]).map(x=>[
       x.name,x.type,x.layer,x.role,x.access,x.requirement,x.control,x.status,x.evidence||'Pendiente de evidencia'
@@ -357,8 +449,7 @@ window.SGLocalPDF = (() => {
     ]),[55,90,125,70,101,70],{font:6.1,alt:true});
 
     // 6. Validación
-    newPage('6. Validación');
-    heading('6. Validación técnica');
+    startSection('6. Validación','6. Validación técnica');
     const tests=state.validation?.tests||[];
     const approved=tests.filter(x=>/^P[1-8]$/.test(x.id)&&x.status==='Aprobada').length;
     const failed=tests.filter(x=>/^P[1-8]$/.test(x.id)&&(x.status==='Fallida'||x.status==='Hallazgo documentado')).length;
@@ -378,8 +469,7 @@ window.SGLocalPDF = (() => {
     ]),[85,58,48,68,80,77,55,40],{font:6,alt:true});
 
     // 7. Evaluación final
-    newPage('7. Evaluación final');
-    heading('7. Evaluación final: CIA, riesgos y Gobierno TI');
+    startSection('7. Evaluación final','7. Evaluación final: CIA, riesgos y Gobierno TI');
     subheading('Análisis CIA');
     const cia=state.evaluation?.cia||{};
     threeBlocks([
@@ -395,47 +485,62 @@ window.SGLocalPDF = (() => {
       const improvement=action?.action?`Acción: ${action.action}`:'Sin acción registrada';
       return [r.title,`${r.probability||'—'} / ${r.impact||'—'}`,`${r.level||'—'} · ${r.cia||'—'}`,r.owner||action?.owner||'Pendiente de asignación',`${treatment}${action?.action?' · ':''}${improvement}`,r.control||action?.control||'Pendiente de registro',r.status||'Abierto'];
     }),[95,62,70,61,140,43,40],{font:5.75,alt:true});
+    subheading('Acciones de mejora');
+    table(['Riesgo / hallazgo','Acción','Responsable','Fecha objetivo','NIST','Estado','Evidencia'],improvements.map(x=>[
+      x.risk,x.action,x.owner,date(x.dueDate),x.control,x.status,x.evidence
+    ]),[60,170,67,62,46,55,51],{font:6.35,alt:true});
     subheading('Gobierno TI');
     table(['Dominio','Política / control','Responsable','Frecuencia','Estado','Evidencia'],(state.evaluation?.governance||[]).map(x=>[
       x.domain,x.control,x.owner||'Pendiente de asignación',x.frequency||'Pendiente de registro',x.status,x.evidence||'Pendiente de evidencia'
     ]),[70,205,75,65,55,41],{font:6.35,alt:true});
 
-    // Evidence appendix, only if attached
+    // Place short captures together only when both fit at their intended width.
     if (getFiles) {
-      const stored=await getFiles();
+      const stored=new Map((await getFiles()).map(item=>[item.id,item]));
       for (const meta of (state.evidence||[])) {
-        const item=stored.find(x=>x.id===meta.id);
-        const imageData=item&&/^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/]*={0,2})$/i.exec(item.data||'');
-        if (!imageData||item.fileName!==meta.fileName||item.mime!==meta.mime||imageData[1].toLowerCase()!==String(meta.mime).toLowerCase()||!Number.isSafeInteger(meta.size)) continue;
-        newPage('Anexo de evidencias');
-        heading(`${meta.id} · ${meta.title}`,14);
-        paragraph(meta.description||'Pendiente de descripción');
-        paragraph(`Componente: ${meta.component||'Pendiente de registro'} · NIST: ${meta.control||'Pendiente de registro'} · Tarea: ${meta.taskId||'Pendiente de registro'}`);
-        try {
-          if(atob(imageData[2]).length!==meta.size)throw new Error('El tamaño del archivo no coincide con los metadatos.');
-          const im=new Image();
-          im.src=item.data;
-          await im.decode();
-          const canvas=document.createElement('canvas');
-          const ratio=Math.min(1,1800/Math.max(im.width,im.height));
-          canvas.width=Math.max(1,Math.round(im.width*ratio));
-          canvas.height=Math.max(1,Math.round(im.height*ratio));
-          const c=canvas.getContext('2d');
-          c.fillStyle='white';
-          c.fillRect(0,0,canvas.width,canvas.height);
-          c.drawImage(im,0,0,canvas.width,canvas.height);
-          const raw=atob(canvas.toDataURL('image/jpeg',.88).split(',')[1]);
-          const bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));
-          const scale=Math.min((R-L)/canvas.width,(y-75)/canvas.height);
-          if (scale>0) {
-            const w=Math.round(canvas.width*scale), h=Math.round(canvas.height*scale);
-            page.images.push({bytes,width:canvas.width,height:canvas.height});
-            page.ops.push(`q ${w} 0 0 ${h} ${L} ${y-h} cm /Im1 Do Q`);
-          }
-        } catch {
-          paragraph('La evidencia adjunta no pudo incrustarse. Conservar el adjunto original como referencia.');
+        if(!/^image\/(png|jpeg|webp|gif)$/i.test(meta.mime||''))continue;
+        const item=stored.get(meta.id);
+        const data=item&&/^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/]*={0,2})$/i.exec(item.data);
+        if(!data||item.fileName!==meta.fileName||data[1]!==meta.mime||atob(data[2]).length!==meta.size){
+          throw new Error(`El adjunto ${meta.id} falta o no coincide con sus metadatos.`);
         }
+        const image=await raster(item.data);
+        const details=[
+          `${meta.id} · ${meta.title}`,
+          meta.description,
+          `Fecha: ${date(meta.date)} · Componente: ${clean(meta.component)}`,
+          `NIST: ${clean(meta.control)} · Tarea: ${clean(meta.taskId)}`
+        ];
+        const captionHeight=details.reduce((total,value,i)=>total+wrap(value,R-L,i===0?14:11,i===0).length*(i===0?18:14.2)+6,22);
+        const naturalHeight=image.height*(R-L)/image.width;
+        if(section!=='Anexo de evidencias'||y-captionHeight-Math.max(naturalHeight,157)<75)newPage('Anexo de evidencias');
+        heading(details[0],14);
+        details.slice(1).forEach(value=>paragraph(value));
+        if(y<225){
+          newPage();
+          subheading(details[0]);
+        }
+        const scale=Math.min((R-L)/image.width,(y-68)/image.height);
+        page.images.push(image);
+        placeImage(`Im${page.images.length}`,L,y-image.height*scale,image.width*scale,image.height*scale);
+        y-=image.height*scale+21;
       }
+    }
+
+    newPage('Contraportada');
+    const back=branding[2], backWidth=282;
+    const backHeight=backWidth*back.height/back.width;
+    placeImage('Brand3',(W-backWidth)/2,(H-backHeight)/2-35,backWidth,backHeight);
+
+    page=indexPage;
+    y=indexTop-8;
+    for(const item of contentsIndex){
+      text(item.title,L,y,11,true);
+      const number=String(item.number);
+      ctx.font='11px Arial';
+      text(number,R-ctx.measureText(number).width,y,11);
+      line(L,y-7,R,y-7);
+      y-=31;
     }
 
     const objs=[null];
@@ -445,19 +550,26 @@ window.SGLocalPDF = (() => {
     const root=reserve(),tree=reserve(),f1=reserve(),f2=reserve();
     put(f1,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
     put(f2,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    const writeImage=im=>{
+      const id=reserve();
+      put(id,stream(`/Type /XObject /Subtype /Image /Width ${im.width} /Height ${im.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`,im.bytes));
+      return id;
+    };
+    const brandRefs=branding.map((image,i)=>`/Brand${i+1} ${writeImage(image)} 0 R`).join(' ');
     const ids=[];
     pages.forEach((p,i)=>{
       p.ops.push(`0.34 0.44 0.51 rg BT /F1 8 Tf 1 0 0 1 ${L} 28 Tm ${hex(`Página ${i+1} de ${pages.length}`)} Tj ET`);
       const id=reserve(), contents=reserve();
       ids.push(id);
-      let xr='';
-      p.images.forEach((im,k)=>{
-        const n=reserve();
-        put(n,stream(`/Type /XObject /Subtype /Image /Width ${im.width} /Height ${im.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`,im.bytes));
-        xr+=`/Im${k+1} ${n} 0 R `;
+      const xr=brandRefs+' '+p.images.map((image,i)=>`/Im${i+1} ${writeImage(image)} 0 R`).join(' ');
+      const annotations=p.links.map(link=>{
+        const id=reserve();
+        const urlHex=Array.from(ascii(link.url),byte=>byte.toString(16).padStart(2,'0')).join('');
+        put(id,`<< /Type /Annot /Subtype /Link /Rect [${link.rect.join(' ')}] /Border [0 0 0] /A << /S /URI /URI <${urlHex}> >> >>`);
+        return `${id} 0 R`;
       });
       put(contents,stream('',ascii(p.ops.join('\n'))));
-      put(id,`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << ${xr} >> >> /Contents ${contents} 0 R >>`);
+      put(id,`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << ${xr} >> >> /Contents ${contents} 0 R /Annots [${annotations.join(' ')}] >>`);
     });
     put(tree,`<< /Type /Pages /Count ${ids.length} /Kids [${ids.map(n=>n+' 0 R').join(' ')}] >>`);
     put(root,`<< /Type /Catalog /Pages ${tree} 0 R >>`);
@@ -477,15 +589,5 @@ window.SGLocalPDF = (() => {
     push(`trailer\n<< /Size ${objs.length} /Root ${root} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
     return new Blob(parts,{type:'application/pdf'});
   }
-  async function download(html,state,getFiles){
-    const blob=await make(html,state,getFiles);
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='SGISI-08-informe-tecnico-integral.pdf';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  }
-  return {make,download};
+  return {make};
 })();
