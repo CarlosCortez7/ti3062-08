@@ -213,8 +213,12 @@
     ['web','db'].forEach(host=>project.hardening[host].forEach((item,index)=>{
       if(Array.isArray(item)){
         if(item.length!==2||item.some(value=>typeof value!=='string'))throw new Error(`Tipo inválido: hardening.${host}[${index}].`);
-      }else if(!isRecord(item)||typeof item.title!=='string'||typeof item.detail!=='string'||(item.done!==undefined&&typeof item.done!=='boolean')){
+        project.hardening[host][index]={title:item[0],detail:item[1],done:false};
+      }else if(!isRecord(item)||typeof item.title!=='string'||(item.detail!==undefined&&typeof item.detail!=='string')||(item.done!==undefined&&typeof item.done!=='boolean')){
         throw new Error(`Tipo inválido: hardening.${host}[${index}].`);
+      }else{
+        item.detail=typeof item.detail==='string'?item.detail:'';
+        item.done=typeof item.done==='boolean'?item.done:false;
       }
     }));
     if(!Array.isArray(evidenceFiles))throw new Error('evidenceFiles debe ser una lista, incluso cuando no hay adjuntos.');

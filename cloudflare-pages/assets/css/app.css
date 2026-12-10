@@ -22,6 +22,169 @@ body{overflow-x:hidden}
 table.data-table{table-layout:auto}
 table.data-table td,table.data-table th{overflow-wrap:anywhere;white-space:normal}
 .record-dialog{max-width:calc(100vw - 24px)}
+
+/* Governance and large-table containment */
+#governance,
+#governance .section-heading,
+#governance .surface-card,
+#governance .content-split,
+#governance .table-wrap,
+#governance #risks-table,
+#governance #governance-list {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#governance .content-split {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 15px;
+}
+
+#governance .surface-card {
+  min-width: 0;
+  overflow: visible;
+}
+
+#governance .table-wrap,
+.surface-card .table-wrap,
+.view .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.data-table {
+  width: 100%;
+  max-width: none;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+table.data-table th,
+table.data-table td {
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+table.data-table td code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+table.data-table .status,
+table.data-table td:last-child .status,
+.nist-code,
+.nist-control-head .status {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+#risks-table table.data-table,
+#findings-table table.data-table,
+#tests-table table.data-table,
+#controls-table table.data-table,
+#planning-table table.data-table,
+#tasks-table table.data-table,
+#improvements-table table.data-table,
+#configurations-table table.data-table {
+  min-width: 980px;
+}
+
+#risks-table table.data-table { min-width: 1120px; }
+#risks-table table.data-table th:nth-child(1),
+#risks-table table.data-table td:nth-child(1),
+#risks-table table.data-table th:nth-child(6),
+#risks-table table.data-table td:nth-child(6) { min-width: 230px; }
+#risks-table table.data-table th:nth-child(4),
+#risks-table table.data-table td:nth-child(4),
+#risks-table table.data-table th:nth-child(5),
+#risks-table table.data-table td:nth-child(5) { min-width: 110px; }
+
+#findings-table table.data-table { min-width: 1180px; }
+#findings-table table.data-table th:nth-child(5),
+#findings-table table.data-table td:nth-child(5),
+#findings-table table.data-table th:nth-child(6),
+#findings-table table.data-table td:nth-child(6),
+#findings-table table.data-table th:nth-child(7),
+#findings-table table.data-table td:nth-child(7) { min-width: 240px; }
+
+#tests-table table.data-table { min-width: 1180px; }
+#tests-table table.data-table th:nth-child(3),
+#tests-table table.data-table td:nth-child(3),
+#tests-table table.data-table th:nth-child(4),
+#tests-table table.data-table td:nth-child(4) { min-width: 260px; }
+
+#controls-table table.data-table,
+#planning-table table.data-table,
+#tasks-table table.data-table { min-width: 1000px; }
+
+#improvements-table table.data-table { min-width: 1080px; }
+#improvements-table table.data-table th:nth-child(2),
+#improvements-table table.data-table td:nth-child(2) { min-width: 280px; }
+
+#governance-list {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  #risks-table,
+  #findings-table,
+  #tests-table,
+  #controls-table,
+  #planning-table,
+  #tasks-table,
+  #improvements-table,
+  #configurations-table,
+  #components-table,
+  #governance-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .main-content,
+  .view,
+  .surface-card,
+  .table-wrap {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #implementation,
+  #implementation .surface-card,
+  #implementation .table-wrap,
+  #validation,
+  #validation .surface-card,
+  #validation .table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #implementation .table-wrap table.data-table,
+  #validation .table-wrap table.data-table {
+    max-width: none;
+  }
+}
 .record-dialog form{max-width:100%}
 .modal-actions{flex-wrap:wrap}
 .nist-control-head{height:auto}
@@ -51,3 +214,512 @@ table.data-table td,table.data-table th{overflow-wrap:anywhere;white-space:norma
 .nist-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.nist-summary article{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid #223b52;border-radius:13px;background:#102137}.nist-summary article b{display:block;font:700 22px 'Space Grotesk'}.nist-summary article small{color:#91a8bc;font-size:9px}.summary-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}.summary-icon.cyan{color:#70edf0;background:#153b49}.summary-icon.green{color:#78e6ae;background:#17372f}.summary-icon.amber{color:#f2cb72;background:#403516}.summary-icon.red{color:#fb94a5;background:#41232e}.nist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.nist-tabs{display:flex;gap:6px;overflow:auto;padding-bottom:2px}.nist-tab{border:1px solid #29445b;background:#102238;color:#9fb3c5;border-radius:20px;padding:7px 10px;font-size:9px;white-space:nowrap}.nist-tab:hover,.nist-tab.active{border-color:#4c9dad;background:#17384a;color:#d7fafa}.nist-toolbar .search-input{max-width:210px}.nist-controls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}.nist-control-card{border:1px solid #263e55;border-radius:14px;background:linear-gradient(145deg,#102236,#0d1a2b);overflow:hidden;transition:.22s}.nist-control-card:hover{border-color:#3e6c84;transform:translateY(-2px)}.nist-control-head{width:100%;border:0;background:transparent;color:var(--text);display:grid;grid-template-columns:78px minmax(0,1fr) auto 18px;align-items:center;gap:10px;text-align:left;padding:15px}.nist-code{font:700 15px 'Space Grotesk';color:#78e7ea;border-right:1px solid #29475e;padding-right:12px}.nist-control-title b{display:block;font-size:12px}.nist-control-title small{display:block;color:#91a7bb;font-size:9px;line-height:1.45;margin-top:4px}.nist-chevron{color:#82a1b6;transition:.22s}.nist-control-card.open .nist-chevron{transform:rotate(180deg)}.nist-control-detail{display:none;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #20384d;padding:13px 15px;background:#0b1a2a}.nist-control-card.open .nist-control-detail{display:grid;animation:viewIn .22s ease}.nist-control-detail>div>span{color:#75a2b9;font-size:8px;letter-spacing:.7px;text-transform:uppercase}.nist-control-detail p{margin:4px 0 0;color:#b7cad9;font-size:10px}.nist-card-actions{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}.nist-register{margin-top:4px}.infra-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}.architecture-diagram{border:1px solid #243d54;border-radius:14px;padding:16px;background:radial-gradient(ellipse at 50% 0,#12384b55,transparent 50%),#091827}.flow-layer{display:flex;align-items:center;justify-content:center;gap:10px}.infra-node{border:1px solid #31677e;background:#10263a;color:#d7eafa;border-radius:12px;padding:9px 12px;min-width:118px;display:grid;gap:2px;transition:.2s}.infra-node:hover,.infra-node.selected,.infra-subnet.selected,.control-rail button.selected{transform:translateY(-3px);border-color:#64cbd4;box-shadow:0 8px 24px #4de1e815}.infra-node span{color:#70e9ed;font:700 13px 'Space Grotesk'}.infra-node b{font-size:10px}.infra-node small{color:#91a8bc;font-size:8px}.eip-node{border-color:#5a568c;background:#1c2038}.flow-arrow{color:#61cad1}.vpc-frame{margin-top:8px}.subnet-grid{position:relative;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center}.infra-subnet{width:100%;border:1px solid #34536d;text-align:center;cursor:pointer}.infra-subnet .ec2-node{width:100%}.data-flow{display:grid;justify-items:center;color:#82adb9;font-size:8px}.data-flow b{font-size:19px;color:#71dbe0}.control-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}.control-rail button{border:1px solid #29475e;border-radius:10px;background:#102238;color:#adc2d2;padding:8px 5px;display:grid;gap:3px;text-align:center;transition:.2s}.control-rail button:hover{border-color:#62abb8;transform:translateY(-2px)}.control-rail button span{color:#78e2e6}.control-rail button b{font-size:8px}.infra-detail{border:1px solid #263f55;border-radius:14px;background:linear-gradient(145deg,#10243a,#0d1a2b);padding:18px}.infra-detail h3{font:600 17px 'Space Grotesk';margin:9px 0}.infra-detail p{color:#a9bdd0;font-size:10px}.infra-detail-flow{border-left:2px solid #64cbd4;padding:8px 10px;background:#0b1a29;color:#81dce1;font-size:9px;margin-top:14px}.infra-detail-list{display:grid;gap:8px;margin-top:18px}.infra-detail-list span{font-size:9px;color:#9bb1c4}.infra-detail-list i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4de1e8;margin-right:7px}.infra-detail-list span:nth-child(2) i{background:#9b8fe8}.infra-detail-list span:nth-child(3) i{background:#f0c66f}
 
 @media(max-width:900px){.nist-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.nist-toolbar{align-items:flex-start;flex-direction:column}.nist-toolbar .search-input{max-width:none}.nist-controls-grid{grid-template-columns:1fr}.infra-layout{grid-template-columns:1fr}.infra-detail{min-height:150px}.subnet-grid{grid-template-columns:1fr}.data-flow{height:36px}.control-rail{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.nist-control-head{grid-template-columns:68px minmax(0,1fr) auto}.nist-control-head .status{display:none}.nist-control-detail{grid-template-columns:1fr}.nist-card-actions{grid-column:span 1}.nist-summary{grid-template-columns:1fr 1fr}.flow-layer{flex-wrap:wrap}.control-rail{grid-template-columns:repeat(2,1fr)}}
+
+/* Global readability and contrast pass; visual colors and layout remain unchanged. */
+body {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.nav-link,
+.nav-caption,
+.workspace-label,
+.brand small,
+.save-indicator,
+.side-user b,
+.side-user small,
+.breadcrumbs,
+.local-pill,
+.tag,
+.btn,
+.btn-sm,
+.hero p,
+.hero-foot,
+.section-heading p,
+.metric-top,
+.metric-card small,
+.metric-foot,
+.mini-status,
+.card-heading p,
+.readiness-row,
+.readiness-ring small,
+.subtle-note,
+.quick-grid b,
+.quick-grid small,
+.activity-item b,
+.activity-item small,
+.empty-state,
+.form-grid label,
+.field-label,
+.notice,
+.record-item b,
+.record-item p,
+.icon-action,
+.status,
+.role-summary,
+.role-row,
+.calculator-links a,
+.internet-cloud b,
+.igw-line,
+.vpc-title,
+.subnet-label,
+.ec2-node b,
+.ec2-node small,
+.sg-label,
+.route-labels,
+.architecture-note,
+.hardening-row,
+.hardening-row small,
+.evidence-card b,
+.evidence-card p,
+.evidence-card small,
+.report-hero p,
+.check-row,
+.section-outline li,
+.section-outline small,
+.rubric-score small,
+.config-category h4,
+.config-file,
+.config-file button,
+.app-footer,
+.toast,
+.nist-summary article small,
+.nist-tab,
+.nist-control-title b,
+.nist-control-title small,
+.nist-control-detail>div>span,
+.nist-control-detail p,
+.infra-node b,
+.infra-node small,
+.control-rail button b,
+.infra-detail p,
+.infra-detail-flow,
+.infra-detail-list span,
+.rubric-details,
+.rubric-details summary,
+.rubric-select,
+.rubric-note {
+  line-height: 1.55;
+}
+
+.nav-link { font-size: 14px; padding-top: 10px; padding-bottom: 10px; }
+.nav-caption,
+.workspace-label,
+.eyebrow,
+.breadcrumbs,
+.hero-foot,
+.metric-top,
+.mini-status,
+.tag,
+.local-pill { font-size: 13px; }
+
+.btn,
+.btn-sm,
+.icon-action,
+.icon-btn,
+.config-file button,
+.calculator-links a,
+.nist-tab { font-size: 14px; }
+
+.hero p,
+.section-heading p,
+.card-heading p,
+.readiness-row,
+.quick-grid small,
+.activity-item small,
+.subtle-note,
+.record-item p,
+.evidence-card p,
+.report-hero p,
+.check-row,
+.section-outline li,
+.config-file,
+.rubric-details,
+.infra-detail p,
+.nist-control-detail p,
+.nist-control-title small { font-size: 14px; }
+
+.card-heading h3,
+.config-category h4,
+.record-item b,
+.activity-item b,
+.quick-grid b,
+.evidence-card b,
+.vpc-title,
+.ec2-node b,
+.infra-detail h3,
+.nist-control-title b { font-size: 16px; }
+
+.section-heading h2,
+.report-hero h3,
+.modal-heading h3 { font-size: 18px; }
+
+.form-grid label,
+.field-label,
+.incident-form label,
+.login-form label,
+.architecture-form label,
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.search-input,
+.filter-row select,
+.inline-tools select,
+.rubric-select,
+.rubric-note,
+.architecture-form input,
+.architecture-form select,
+.architecture-form textarea {
+  font-size: 15px;
+}
+
+.form-grid label,
+.field-label,
+.architecture-form label,
+.check-field { font-size: 14px; }
+
+table.data-table,
+.nist-control-detail,
+.role-row,
+.hardening-row,
+.route-labels,
+.record-list {
+  font-size: 14px;
+}
+
+table.data-table th {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 10px;
+}
+
+table.data-table td,
+.nist-control-detail p,
+.hardening-row,
+.role-row,
+.record-item,
+.evidence-card,
+.infra-detail-list span { line-height: 1.55; }
+
+table.data-table td small,
+.metric-card small,
+.brand small,
+.side-user small,
+.readiness-ring small,
+.app-footer,
+.evidence-card small,
+.section-outline small,
+.rubric-score small,
+.nist-summary article small,
+.infra-node small,
+.control-rail button b,
+.infra-detail-list span {
+  font-size: 13px;
+  color: #9bb0c2;
+}
+
+.notice,
+.empty-state,
+.record-dialog,
+.modal-actions,
+.list-footer,
+.filter-row,
+.inline-tools,
+.report-actions,
+.evidence-grid,
+.content-split,
+.dashboard-grid {
+  line-height: 1.55;
+}
+
+.table-wrap {
+  padding-bottom: 4px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.search-input,
+.filter-row select,
+.inline-tools select,
+.architecture-form input,
+.architecture-form select,
+.architecture-form textarea {
+  min-height: 42px;
+}
+
+.card-heading,
+.section-heading,
+.modal-heading,
+.record-item,
+.evidence-card,
+.surface-card {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1250px) {
+  .main-content { padding-left: 22px; padding-right: 22px; }
+  .nav-link { font-size: 14px; }
+}
+
+@media (max-width: 900px) {
+  .sidebar { width: 270px; }
+  .nav-link { font-size: 14px; }
+  .metric-grid { gap: 12px; }
+  .dashboard-grid,
+  .content-split { gap: 12px; }
+  table.data-table { min-width: 720px; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .main-content { padding-left: 12px; padding-right: 12px; }
+  .topbar { min-height: 66px; height: auto; }
+  .breadcrumbs { font-size: 12px; }
+  .top-actions .btn,
+  .top-actions .file-label { max-width: none; }
+  .top-actions .btn:after { content: none; }
+  .hero p { font-size: 14px; }
+  .hero-actions { gap: 8px; }
+  .section-heading h2 { font-size: 18px; }
+  .metric-card { min-height: 130px; }
+  .metric-grid { grid-template-columns: 1fr 1fr; }
+  .surface-card { padding: 15px; }
+  .form-grid { gap: 12px; }
+  .form-grid label { font-size: 14px; }
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .search-input,
+  .filter-row select,
+  .inline-tools select { font-size: 15px; }
+  .table-wrap { margin-right: -4px; }
+  table.data-table { min-width: 660px; }
+  table.data-table th,
+  table.data-table td { font-size: 14px; }
+  .record-actions { flex-wrap: wrap; }
+  .modal-heading h3 { font-size: 18px; }
+  .record-dialog form { max-height: calc(100vh - 24px); }
+}
+
+/* Table density and long-content readability */
+body,
+button,
+input,
+select,
+textarea {
+  line-height: 1.55;
+}
+
+.nav-link { font-size: 14px; }
+.form-grid label,
+.field-label,
+.architecture-form label,
+.rubric-details summary { font-size: 14px; }
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.search-input,
+.filter-row select,
+.inline-tools select,
+.rubric-select,
+.rubric-note { font-size: 15px; }
+
+.surface-card,
+.metric-card,
+.record-item,
+.evidence-card,
+.nist-control-card,
+.infra-detail {
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: #3b647a #091827;
+  overscroll-behavior-inline: contain;
+}
+
+table.data-table {
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 780px;
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 12px 12px;
+  line-height: 1.55;
+  vertical-align: top;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  white-space: normal;
+}
+
+table.data-table th {
+  font-size: 13px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  white-space: normal;
+}
+
+table.data-table tbody tr + tr td {
+  border-top: 1px solid #1c3045;
+}
+
+table.data-table td small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #a1b4c5;
+  overflow-wrap: anywhere;
+}
+
+table.data-table td code {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #aee9e9;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+table.data-table td:last-child,
+table.data-table th:last-child {
+  min-width: 130px;
+  max-width: 220px;
+}
+
+#tests-table,
+#findings-table,
+#risks-table,
+#improvements-table,
+#configurations-table,
+#components-table {
+  min-width: 980px;
+}
+
+#tests-table th:nth-child(3),
+#tests-table td:nth-child(3),
+#tests-table th:nth-child(4),
+#tests-table td:nth-child(4) {
+  min-width: 220px;
+  max-width: 340px;
+}
+
+#findings-table th:nth-child(5),
+#findings-table td:nth-child(5),
+#findings-table th:nth-child(6),
+#findings-table td:nth-child(6),
+#risks-table th:nth-child(6),
+#risks-table td:nth-child(6),
+#improvements-table th:nth-child(2),
+#improvements-table td:nth-child(2) {
+  min-width: 230px;
+  max-width: 360px;
+}
+
+.status,
+.tag,
+.mini-status {
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.status {
+  font-size: 13px;
+  padding: 5px 8px;
+}
+
+.record-actions,
+.nist-card-actions,
+.form-actions {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.record-actions {
+  justify-content: flex-end;
+  min-width: 118px;
+  max-width: 180px;
+}
+
+.icon-action,
+.btn,
+.btn-sm {
+  font-size: 14px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.card-heading p,
+.section-heading p,
+.record-item p,
+.evidence-card p,
+.report-hero p,
+.check-row,
+.activity-item small,
+.quick-grid small,
+.subtle-note,
+.architecture-note,
+.app-footer {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #a1b4c5;
+}
+
+.card-heading h3,
+.evidence-card b,
+.record-item b,
+.activity-item b,
+.quick-grid b,
+.config-category h4,
+.vpc-title,
+.ec2-node b,
+.infra-detail h3,
+.modal-heading h3 { font-size: 16px; }
+
+@media (max-width: 900px) {
+  table.data-table {
+    min-width: 720px;
+  }
+  #tests-table,
+  #findings-table,
+  #risks-table,
+  #improvements-table,
+  #configurations-table,
+  #components-table {
+    min-width: 900px;
+  }
+  .record-actions {
+    width: 100%;
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  table.data-table {
+    min-width: 680px;
+  }
+  table.data-table th,
+  table.data-table td { font-size: 14px; }
+  table.data-table th,
+  table.data-table td { padding: 10px 9px; }
+  .table-wrap {
+    margin-right: -4px;
+  }
+}

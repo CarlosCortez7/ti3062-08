@@ -2,3 +2,302 @@
 @keyframes sgEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sgPulse{0%,100%{box-shadow:0 0 0 0 #34d39955}50%{box-shadow:0 0 0 6px #34d39900}}
 .hero,.stats article,.card{animation:sgEnter .55s both ease-out}.stats article:nth-child(2){animation-delay:70ms}.stats article:nth-child(3){animation-delay:140ms}.stats article:nth-child(4){animation-delay:210ms}.live i{animation:sgPulse 2s infinite}.stats article,.btn{transition:transform .2s,box-shadow .2s}.stats article:hover,.btn:hover{transform:translateY(-2px)}details summary{cursor:pointer;color:#6ee7f9;margin-top:6px}details small{white-space:pre-wrap;overflow-wrap:anywhere} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Readability pass for the incident application. */
+body {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.hero p,
+.card-head p,
+.admin-card p,
+.small-note,
+.list-footer,
+.empty,
+footer,
+footer span,
+td small,
+.flash,
+.login-form label,
+.incident-form label,
+.filters input,
+.filters select,
+.incident-form input,
+.incident-form select,
+.incident-form textarea,
+.login-form input,
+.btn,
+.btn-mini,
+.live,
+.tag,
+.severity,
+.stats small,
+.hero-meta,
+.eyebrow {
+  line-height: 1.55;
+}
+
+.hero p,
+.card-head p,
+.admin-card p,
+.small-note,
+.list-footer,
+.empty,
+footer,
+.flash,
+.incident-form label,
+.login-form label,
+.severity,
+.hero-meta,
+.eyebrow,
+.stats small,
+.live,
+.tag,
+.eyebrow { font-size: 13px; }
+
+.card-head h2,
+.brand b,
+.error-card h1 { font-size: 18px; }
+
+.incident-form label,
+.login-form label { font-size: 14px; }
+
+.incident-form input,
+.incident-form select,
+.incident-form textarea,
+.login-form input,
+.filters input,
+.filters select {
+  font-size: 15px;
+  min-height: 42px;
+}
+
+.btn,
+.btn-mini,
+.live,
+.tag { font-size: 14px; }
+
+table {
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 720px;
+}
+
+th {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 9px;
+}
+
+td,
+td b,
+td small,
+.severity,
+.actions,
+.admin-active,
+.small-note {
+  line-height: 1.55;
+}
+
+td small,
+.small-note,
+.list-footer,
+footer,
+footer span,
+.admin-card p,
+.card-head p,
+.hero-meta {
+  color: #9db2c5;
+  font-size: 13px;
+}
+
+details summary {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #82edf2;
+}
+
+details small {
+  color: #a7bbcc;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card,
+.stats article,
+.incident-form,
+.filters,
+.admin-card,
+.table-wrap {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  table { min-width: 680px; }
+}
+
+@media (max-width: 650px) {
+  body { font-size: 15px; }
+  .wrap { padding-left: 12px; padding-right: 12px; }
+  .topbar { min-height: 76px; height: auto; }
+  .hero p { font-size: 14px; }
+  .card-head h2 { font-size: 18px; }
+  .card { padding: 14px; }
+  .incident-form label,
+  .login-form label { font-size: 14px; }
+  .incident-form input,
+  .incident-form select,
+  .incident-form textarea,
+  .login-form input,
+  .filters input,
+  .filters select { font-size: 15px; }
+  table { min-width: 660px; }
+  th,
+  td { font-size: 14px; }
+  td small,
+  details small { font-size: 13px; }
+  .filters { gap: 8px; }
+  footer { line-height: 1.55; }
+}
+
+  /* Table and expanded incident text readability */
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    line-height: 1.55;
+  }
+
+  .hero p,
+  .card-head p,
+  .admin-card p,
+  .small-note,
+  .list-footer,
+  .empty,
+  footer,
+  footer span,
+  .stats small,
+  .hero-meta,
+  .eyebrow,
+  .flash {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #a1b4c5;
+  }
+
+  .incident-form label,
+  .login-form label,
+  .btn,
+  .btn-mini,
+  .live,
+  .tag,
+  .severity { font-size: 14px; }
+
+  .incident-form input,
+  .incident-form select,
+  .incident-form textarea,
+  .login-form input,
+  .filters input,
+  .filters select { font-size: 15px; }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3b647a #091827;
+  }
+
+  table {
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    min-width: 720px;
+  }
+
+  th,
+  td {
+    padding: 12px 9px;
+    line-height: 1.55;
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  th {
+    font-size: 13px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+    white-space: normal;
+  }
+
+  td small {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #a1b4c5;
+    max-width: 360px;
+    overflow-wrap: anywhere;
+  }
+
+  .severity {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    min-width: 92px;
+    gap: 6px;
+  }
+
+  .actions form {
+    margin: 0;
+  }
+
+  .btn-mini {
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  details summary {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #82edf2;
+  }
+
+  details small {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #b2c3d2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 650px) {
+    table {
+      min-width: 680px;
+    }
+    th,
+    td {
+      font-size: 14px;
+      padding: 10px 8px;
+    }
+    td small,
+    details small {
+      font-size: 13px;
+    }
+  }
